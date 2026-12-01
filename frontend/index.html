@@ -27,32 +27,39 @@
     <style>
       @font-face {
         font-family: 'Inter';
-        src: url('<%= PUBLIC_PATH %>/fonts/Inter-Medium.ttf') format('truetype');
+        src: url('<%= PUBLIC_PATH %>/fonts/Inter-Regular.woff2') format('woff2');
+        font-weight: 400;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: 'Inter';
+        src: url('<%= PUBLIC_PATH %>/fonts/Inter-Medium.woff2') format('woff2');
         font-weight: 500;
         font-display: swap;
       }
 
       @font-face {
         font-family: 'Inter';
-        src: url('<%= PUBLIC_PATH %>/fonts/Inter-Regular.ttf')
-          format('truetype');
+        src: url('<%= PUBLIC_PATH %>/fonts/Inter-SemiBold.woff2')
+          format('woff2');
+        font-weight: 600;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: 'JetBrains Mono';
+        src: url('<%= PUBLIC_PATH %>/fonts/JetBrainsMono-Regular.woff2')
+          format('woff2');
         font-weight: 400;
         font-display: swap;
       }
 
       @font-face {
-        font-family: 'Roboto Mono';
-        src: url('<%= PUBLIC_PATH %>/fonts/RobotoMono-Medium.ttf')
-          format('truetype');
+        font-family: 'JetBrains Mono';
+        src: url('<%= PUBLIC_PATH %>/fonts/JetBrainsMono-Medium.woff2')
+          format('woff2');
         font-weight: 500;
-        font-display: swap;
-      }
-
-      @font-face {
-        font-family: 'Roboto Mono';
-        src: url('<%= PUBLIC_PATH %>/fonts/RobotoMono-Regular.ttf')
-          format('truetype');
-        font-weight: 400;
         font-display: swap;
       }
     </style>

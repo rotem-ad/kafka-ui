@@ -3,7 +3,7 @@ import { createGlobalStyle, css } from 'styled-components';
 export default createGlobalStyle(
   ({ theme }) => css`
     html {
-      font-family: 'Inter', sans-serif;
+      font-family: ${theme.fonts.sans};
       font-size: 14px;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
@@ -12,6 +12,7 @@ export default createGlobalStyle(
       overflow-y: scroll;
       text-rendering: optimizeLegibility;
       text-size-adjust: 100%;
+      color-scheme: ${theme.colorScheme};
       min-width: 300px;
     }
 
@@ -20,10 +21,12 @@ export default createGlobalStyle(
       width: 100%;
       position: relative;
       margin: 0;
-      font-family: 'Inter', sans-serif;
-      font-size: 14px;
+      font-family: ${theme.fonts.sans};
+      font-size: 13px;
       font-weight: 400;
       line-height: 20px;
+      color: ${theme.default.color.normal};
+      font-feature-settings: 'cv11', 'ss01';
     }
 
     article,
@@ -47,15 +50,15 @@ export default createGlobalStyle(
 
     code,
     pre {
-      font-family: 'Roboto Mono', sans-serif;
+      font-family: ${theme.fonts.mono};
       -moz-osx-font-smoothing: auto;
       -webkit-font-smoothing: auto;
       background-color: ${theme.code.backgroundColor};
       color: ${theme.code.color};
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 400;
-      padding: 2px 8px;
-      border-radius: 5px;
+      padding: 2px 6px;
+      border-radius: ${theme.radius.chip};
       width: fit-content;
     }
 
@@ -99,8 +102,8 @@ export default createGlobalStyle(
     }
 
     ::-webkit-scrollbar {
-      width: 4px;
-      height: 4px;
+      width: 8px;
+      height: 8px;
     }
 
     ::-webkit-scrollbar-track {
@@ -110,6 +113,7 @@ export default createGlobalStyle(
 
     ::-webkit-scrollbar-thumb {
       background: ${theme.scrollbar.thumbColor.normal};
+      border: 2px solid ${theme.scrollbar.trackColor.normal};
       border-radius: 4px;
       transition: background-color 0.2s ease;
     }
