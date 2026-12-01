@@ -10,23 +10,24 @@ export const BackLink = styled(NavLink)`
   color: ${({ theme }) => theme.pageHeading.backLink.color.normal};
   position: relative;
 
+  font-size: 13px;
+  font-weight: 500;
+
   &:hover {
-    ${({ theme }) => theme.pageHeading.backLink.color.hover};
+    color: ${({ theme }) => theme.pageHeading.backLink.color.hover};
   }
 
   &::after {
-    content: '';
+    content: '/';
     position: absolute;
-    right: -11px;
-    bottom: 2px;
-    border-left: 1px solid ${({ theme }) => theme.pageHeading.dividerColor};
-    height: 20px;
-    transform: rotate(14deg);
+    right: -14px;
+    color: ${({ theme }) => theme.pageHeading.dividerColor};
+    font-weight: 400;
   }
 `;
 
 export const Wrapper = styled.div`
-  padding: 16px;
+  padding: 20px ${({ theme }) => theme.layout.gutter} 16px;
 `;
 
 export const Content = styled.div`
@@ -34,22 +35,23 @@ export const Content = styled.div`
   justify-content: space-between;
   align-items: center;
 
+  min-height: 30px;
+
   & > div {
     display: flex;
-    gap: 16px;
+    align-items: center;
+    gap: 8px;
   }
 
   & > ${Breadcrumbs} {
-    gap: 20px;
+    gap: 22px;
   }
 `;
 
 export const Title = styled.div`
   color: ${({ theme }) => theme.pageHeading.title.color};
+  font-size: 12px;
   font-weight: 500;
-  line-height: 8px;
-  & + ${Content} h1 {
-    padding-top: 8px;
-    line-height: 24px;
-  }
+  line-height: 16px;
+  margin-bottom: 4px;
 `;

@@ -19,7 +19,9 @@ export const Select = styled.ul<Props>`
   gap: 6px;
   align-items: center;
   justify-content: space-between;
-  height: ${(props) => (props.selectSize === 'M' ? '32px' : '40px')};
+  height: ${({ theme, selectSize }) => theme.controlHeight[selectSize]};
+  background-color: ${({ theme, isThemeMode }) =>
+    isThemeMode ? 'transparent' : theme.select.backgroundColor.normal};
   border: 1px
     ${({ theme, disabled, isThemeMode }) => {
       if (isThemeMode) {
@@ -32,11 +34,11 @@ export const Select = styled.ul<Props>`
       return theme.select.borderColor.normal;
     }}
     solid;
-  border-radius: 4px;
-  font-size: 14px;
+  border-radius: ${({ theme }) => theme.radius.control};
+  font-size: 13px;
   width: fit-content;
-  padding-left: 16px;
-  padding-right: 12px;
+  padding-left: 10px;
+  padding-right: 8px;
   color: ${({ theme, disabled }) =>
     disabled ? theme.select.color.disabled : theme.select.color.normal};
   min-width: ${({ minWidth }) => minWidth || 'auto'};
@@ -74,11 +76,13 @@ export const OptionList = styled.ul`
   left: 0;
   max-height: 228px;
   margin-top: 4px;
-  background-color: ${({ theme }) => theme.select.backgroundColor.normal};
+  padding: 4px;
+  background-color: ${({ theme }) => theme.dropdown.backgroundColor};
   border: 1px ${({ theme }) => theme.select.optionList.borderColor} solid;
-  border-radius: 4px;
-  font-size: 14px;
-  line-height: 18px;
+  border-radius: ${({ theme }) => theme.radius.card};
+  box-shadow: 0 8px 24px ${({ theme }) => theme.dropdown.shadow};
+  font-size: 13px;
+  line-height: 20px;
   color: ${({ theme }) => theme.select.color.normal};
   overflow-y: auto;
   z-index: 12;
@@ -108,8 +112,8 @@ export const Option = styled.li<OptionProps>`
   display: flex;
   align-items: center;
   list-style: none;
-  padding: 10px 12px;
-  transition: all 0.2s ease-in-out;
+  padding: 5px 8px;
+  border-radius: 4px;
   cursor: ${({ disabled }) => (disabled ? 'not-allowed' : 'pointer')};
   gap: 5px;
   color: ${({ theme, disabled }) =>
@@ -119,7 +123,7 @@ export const Option = styled.li<OptionProps>`
     color: ${({ theme, disabled }) =>
       theme.select.color[disabled ? 'disabled' : 'hover']};
     background-color: ${({ theme, disabled }) =>
-      theme.select.backgroundColor[disabled ? 'normal' : 'hover']};
+      disabled ? 'transparent' : theme.dropdown.item.backgroundColor.hover};
   }
 
   &:active {
@@ -131,7 +135,7 @@ export const Option = styled.li<OptionProps>`
 
 export const SelectedOption = styled.li<{ isThemeMode?: boolean }>`
   display: flex;
-  padding-right: ${({ isThemeMode }) => (isThemeMode ? '' : '16px')};
+  padding-right: ${({ isThemeMode }) => (isThemeMode ? '' : '8px')};
   list-style-position: inside;
   white-space: nowrap;
   & svg {

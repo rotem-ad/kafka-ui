@@ -1,15 +1,10 @@
 import styled, { css } from 'styled-components';
+import { hexToRgba } from 'theme/hexToRgba';
 
 export interface InputProps {
   inputSize?: 'S' | 'M' | 'L';
   search: boolean;
 }
-
-const INPUT_SIZES = {
-  S: '24px',
-  M: '32px',
-  L: '40px',
-};
 
 export const Wrapper = styled.div`
   position: relative;
@@ -20,67 +15,72 @@ export const Wrapper = styled.div`
   }
   svg:first-child {
     position: absolute;
-    top: 8px;
+    top: 50%;
+    transform: translateY(-50%);
     line-height: 0;
     z-index: 1;
-    left: 12px;
+    left: 10px;
     right: unset;
-    height: 16px;
-    width: 16px;
+    height: 14px;
+    width: 14px;
     fill: ${({ theme }) => theme.input.icon.color};
   }
   svg:last-child {
     position: absolute;
-    top: 8px;
+    top: 50%;
+    transform: translateY(-50%);
     line-height: 0;
     z-index: 1;
     left: unset;
-    right: 12px;
+    right: 10px;
     height: 16px;
     width: 16px;
   }
 `;
 
 export const Input = styled.input<InputProps>(
-  ({ theme: { input }, inputSize, search }) => css`
-    background-color: ${input.backgroundColor.normal};
-    border: 1px ${input.borderColor.normal} solid;
-    border-radius: 4px;
-    color: ${input.color.normal};
-    height: ${inputSize && INPUT_SIZES[inputSize]
-      ? INPUT_SIZES[inputSize]
-      : '40px'};
+  ({ theme, inputSize, search }) => css`
+    background-color: ${theme.input.backgroundColor.normal};
+    border: 1px ${theme.input.borderColor.normal} solid;
+    border-radius: ${theme.radius.control};
+    color: ${theme.input.color.normal};
+    height: ${theme.controlHeight[inputSize || 'L']};
     width: 100%;
-    padding-left: ${search ? '36px' : '12px'};
-    font-size: 14px;
+    padding-left: ${search ? '32px' : '10px'};
+    padding-right: 10px;
+    font-size: 13px;
+    transition:
+      border-color 0.12s ease,
+      box-shadow 0.12s ease;
 
     &::placeholder {
-      color: ${input.color.placeholder.normal};
-      font-size: 14px;
+      color: ${theme.input.color.placeholder.normal};
+      font-size: 13px;
     }
     &:hover {
-      border-color: ${input.borderColor.hover};
+      border-color: ${theme.input.borderColor.hover};
     }
     &:focus {
       outline: none;
-      border-color: ${input.borderColor.focus};
+      border-color: ${theme.input.borderColor.focus};
+      box-shadow: 0 0 0 3px ${hexToRgba(theme.input.borderColor.focus, 0.2)};
       &::placeholder {
         color: transparent;
       }
     }
     &:disabled {
-      color: ${input.color.disabled};
-      border-color: ${input.borderColor.disabled};
-      background-color: ${input.backgroundColor.disabled};
+      color: ${theme.input.color.disabled};
+      border-color: ${theme.input.borderColor.disabled};
+      background-color: ${theme.input.backgroundColor.disabled};
       cursor: not-allowed;
     }
     &:read-only {
-      color: ${input.color.readOnly};
+      color: ${theme.input.color.readOnly};
       border: none;
-      background-color: ${input.backgroundColor.readOnly};
+      background-color: ${theme.input.backgroundColor.readOnly};
       &:focus {
         &::placeholder {
-          color: ${input.color.placeholder.readOnly};
+          color: ${theme.input.color.placeholder.readOnly};
         }
       }
       cursor: not-allowed;

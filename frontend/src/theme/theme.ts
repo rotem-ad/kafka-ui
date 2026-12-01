@@ -147,6 +147,8 @@ const fonts = {
   mono: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
 };
 
+const controlHeight = { S: '24px', M: '30px', L: '36px' };
+
 const radius = {
   control: '6px',
   chip: '6px',
@@ -157,6 +159,7 @@ const buildTheme = (p: Palette) => ({
   colorScheme: p.scheme,
   fonts,
   radius,
+  controlHeight,
   defaultIconColor: p.faint,
   auth_page: {
     backgroundColor: p.bg,
@@ -226,6 +229,7 @@ const buildTheme = (p: Palette) => ({
     minWidth: '1200px',
     navBarWidth: '232px',
     navBarHeight: '48px',
+    gutter: '24px',
     rightSidebarWidth: '70vw',
     filtersSidebarWidth: '300px',
     mainBackgroundColor: p.bg,
@@ -484,7 +488,7 @@ const buildTheme = (p: Palette) => ({
       normal: p.line,
       hover: p.lineStrong,
     },
-    height: { S: '24px', M: '30px', L: '36px' },
+    height: controlHeight,
     fontSize: { S: '12px', M: '13px', L: '14px' },
   },
   chips: {
