@@ -33,6 +33,8 @@ const EditorViewer: React.FC<EditorViewerProps> = ({
             showLineNumbers: false,
             maxLines,
             showGutter: false,
+            displayIndentGuides: false,
+            highlightActiveLine: false,
           }}
           readOnly
         />

@@ -50,10 +50,7 @@ describe('MessageContent screen', () => {
     it('makes key tab active', async () => {
       const keyTab = screen.getAllByText('Key');
       await userEvent.click(keyTab[0]);
-      expect(keyTab[0]).toHaveStyleRule(
-        'background-color',
-        theme.secondaryTab.backgroundColor.active
-      );
+      expect(keyTab[0]).toHaveStyleRule('color', theme.primaryTab.color.active);
     });
   });
 
@@ -61,8 +58,8 @@ describe('MessageContent screen', () => {
     it('makes Headers tab active', async () => {
       await userEvent.click(screen.getByText('Headers'));
       expect(screen.getByText('Headers')).toHaveStyleRule(
-        'background-color',
-        theme.secondaryTab.backgroundColor.active
+        'color',
+        theme.primaryTab.color.active
       );
     });
   });
@@ -72,8 +69,8 @@ describe('MessageContent screen', () => {
       const contentTab = screen.getAllByText('Value');
       await userEvent.click(contentTab[0]);
       expect(contentTab[0]).toHaveStyleRule(
-        'background-color',
-        theme.secondaryTab.backgroundColor.active
+        'color',
+        theme.primaryTab.color.active
       );
     });
   });

@@ -64,13 +64,15 @@ export const DatePickerInput = styled(DatePicker)`
 `;
 
 export const Message = styled.div`
-  font-size: 14px;
+  font-size: 12px;
   color: ${({ theme }) => theme.metrics.filters.color.normal};
 `;
 export const Metric = styled.div`
   color: ${({ theme }) => theme.metrics.filters.color.normal};
   font-size: 12px;
   display: flex;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
 `;
 
 export const MetricsIcon = styled.div`

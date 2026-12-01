@@ -25,10 +25,10 @@ const Editor = React.forwardRef<AceEditor | null, EditorProps>((props, ref) => {
       theme="tomorrow"
       tabSize={2}
       width="100%"
-      fontSize={14}
+      fontSize={12.5}
       height={
         isFixedHeight
-          ? `${(props.value?.split('\n').length || 32) * 19}px`
+          ? `${(props.value?.split('\n').length || 32) * 20}px`
           : '372px'
       }
       wrapEnabled
@@ -40,6 +40,10 @@ const Editor = React.forwardRef<AceEditor | null, EditorProps>((props, ref) => {
 Editor.displayName = 'Editor';
 
 export default styled(Editor)`
+  &.ace_editor {
+    font-family: ${({ theme }) => theme.fonts.mono};
+    line-height: 20px;
+  }
   &.ace-tomorrow {
     background: transparent;
     .ace_gutter {
@@ -68,10 +72,23 @@ export default styled(Editor)`
       color: ${({ theme }) => theme.default.color.normal};
     }
     .ace_variable {
-      color: ${({ theme }) => theme.ksqlDb.query.editor.variable};
+      color: ${({ theme }) => theme.json.key};
     }
     .ace_string {
-      color: ${({ theme }) => theme.ksqlDb.query.editor.aceString};
+      color: ${({ theme }) => theme.json.string};
+    }
+    .ace_constant.ace_numeric,
+    .ace_constant.ace_language {
+      color: ${({ theme }) => theme.json.number};
+    }
+    .ace_paren,
+    .ace_punctuation,
+    .ace_comment {
+      color: ${({ theme }) => theme.json.punctuation};
+    }
+    .ace_keyword,
+    .ace_storage {
+      color: ${({ theme }) => theme.json.key};
     }
     .ace_print-margin {
       display: none;

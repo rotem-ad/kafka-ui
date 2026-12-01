@@ -174,7 +174,7 @@ const Filters: React.FC<FiltersProps> = ({
   };
 
   return (
-    <FlexBox flexDirection="column" padding="0 16px">
+    <FlexBox flexDirection="column" padding="0 24px">
       <FlexBox width="100%" justifyContent="space-between" margin="10px 0 0 0">
         <FlexBox gap="8px" alignItems="flex-end" flexWrap="wrap">
           <S.FilterModeTypeSelectorWrapper>

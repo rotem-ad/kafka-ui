@@ -115,14 +115,17 @@ const Message: React.FC<Props> = ({ message, keyFilters, contentFilters }) => {
         onMouseEnter={() => setVEllipsisOpen(true)}
         onMouseLeave={() => setVEllipsisOpen(false)}
         onClick={toggleIsOpen}
+        $open={isOpen}
       >
         <td>
           <IconButtonWrapper aria-hidden>
             <MessageToggleIcon isOpen={isOpen} />
           </IconButtonWrapper>
         </td>
-        <td>{offset}</td>
-        <td>{partition}</td>
+        <S.MonoCell>{offset}</S.MonoCell>
+        <td>
+          <S.Partition>{partition}</S.Partition>
+        </td>
         <td>
           {messageRelativeTimestamp ? (
             <Tooltip value={timeAgo(timestamp)} content={messageTimestamp} />
@@ -130,7 +133,7 @@ const Message: React.FC<Props> = ({ message, keyFilters, contentFilters }) => {
             <div>{messageTimestamp}</div>
           )}
         </td>
-        <S.DataCell title={key}>
+        <S.DataCell title={key} $mono>
           <Ellipsis text={renderFilteredJson(key, keyFilters)}>
             {keySerde === 'Fallback' && (
               <Tooltip
@@ -141,7 +144,7 @@ const Message: React.FC<Props> = ({ message, keyFilters, contentFilters }) => {
             )}
           </Ellipsis>
         </S.DataCell>
-        <S.DataCell title={value}>
+        <S.DataCell title={value} $mono $muted>
           <S.Metadata>
             <S.MetadataValue>
               <Ellipsis text={renderFilteredJson(value, contentFilters)}>
