@@ -90,7 +90,10 @@ export default createGlobalStyle(
 
     input[type='checkbox'],
     input[type='radio'] {
-      vertical-align: baseline;
+      vertical-align: middle;
+      width: 14px;
+      height: 14px;
+      accent-color: ${theme.button.primary.backgroundColor.normal};
     }
 
     hr {
