@@ -14,14 +14,19 @@ export const DiffWrapper = styled.div`
     background-color: ${({ theme }) => theme.default.backgroundColor};
     color: ${({ theme }) => theme.default.color.normal};
   }
-  .ace_gutter-cell {
-    background-color: ${({ theme }) =>
-      theme.ksqlDb.query.editor.cell.backgroundColor};
+  .ace_editor {
+    font-family: ${({ theme }) => theme.fonts.mono};
+    border: 1px solid ${({ theme }) => theme.layout.stuffBorderColor};
+    border-radius: ${({ theme }) => theme.radius.card};
   }
-  .ace_gutter-layer {
-    background-color: ${({ theme }) =>
-      theme.ksqlDb.query.editor.layer.backgroundColor};
-    color: ${({ theme }) => theme.default.color.normal};
+  .ace_gutter,
+  .ace_gutter-layer,
+  .ace_gutter-cell {
+    background-color: ${({ theme }) => theme.default.backgroundColor};
+    color: ${({ theme }) => theme.metrics.indicator.lightTextColor};
+  }
+  .ace_gutter {
+    border-right: 1px solid ${({ theme }) => theme.layout.stuffBorderColor};
   }
   .ace_cursor {
     color: ${({ theme }) => theme.ksqlDb.query.editor.cursor};
@@ -31,10 +36,14 @@ export const DiffWrapper = styled.div`
     display: none;
   }
   .ace_variable {
-    color: ${({ theme }) => theme.ksqlDb.query.editor.variable};
+    color: ${({ theme }) => theme.json.key};
   }
   .ace_string {
-    color: ${({ theme }) => theme.ksqlDb.query.editor.aceString};
+    color: ${({ theme }) => theme.json.string};
+  }
+  .ace_constant.ace_numeric,
+  .ace_constant.ace_language {
+    color: ${({ theme }) => theme.json.number};
   }
   .codeMarker {
     background-color: ${({ theme }) => theme.ksqlDb.query.editor.codeMarker};

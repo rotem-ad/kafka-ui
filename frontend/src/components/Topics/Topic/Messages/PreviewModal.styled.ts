@@ -3,14 +3,14 @@ import styled from 'styled-components';
 export const PreviewModal = styled.div`
   height: auto;
   width: 560px;
-  border-radius: 8px;
+  border-radius: ${({ theme }) => theme.radius.card};
   background: ${({ theme }) => theme.modal.backgroundColor};
   position: absolute;
   left: 25%;
   top: 30px; // some margin
   border: 1px solid ${({ theme }) => theme.modal.border.contrast};
-  box-shadow: ${({ theme }) => theme.modal.shadow};
-  padding: 32px;
+  box-shadow: 0 12px 32px ${({ theme }) => theme.modal.shadow};
+  padding: 20px;
   z-index: 1;
 `;
 
