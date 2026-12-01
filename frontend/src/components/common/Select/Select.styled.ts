@@ -1,4 +1,5 @@
 import styled from 'styled-components';
+import { hexToRgba } from 'theme/hexToRgba';
 
 interface Props {
   selectSize: 'M' | 'L';
@@ -55,6 +56,8 @@ export const Select = styled.ul<Props>`
     outline: none;
     color: ${({ theme }) => theme.select.color.active};
     border-color: ${({ theme }) => theme.select.borderColor.active};
+    box-shadow: 0 0 0 3px
+      ${({ theme }) => hexToRgba(theme.input.borderColor.focus, 0.2)};
   }
   &:disabled {
     color: ${({ theme }) => theme.select.color.disabled};

@@ -1,3 +1,4 @@
+import { hexToRgba } from 'theme/hexToRgba';
 import styled from 'styled-components';
 import DatePicker from 'react-datepicker';
 
@@ -9,10 +10,10 @@ export const OffsetsWrapper = styled.div`
 `;
 
 export const DatePickerInput = styled(DatePicker)`
-  height: 40px;
+  height: ${({ theme }) => theme.controlHeight.L};
   border: 1px ${({ theme }) => theme.select.borderColor.normal} solid;
-  border-radius: 4px;
-  font-size: 14px;
+  border-radius: ${({ theme }) => theme.radius.control};
+  font-size: 13px;
   width: 270px;
   padding-left: 12px;
   background-color: ${({ theme }) => theme.input.backgroundColor.normal};
@@ -25,5 +26,8 @@ export const DatePickerInput = styled(DatePicker)`
   }
   &:focus {
     outline: none;
+    border-color: ${({ theme }) => theme.input.borderColor.focus};
+    box-shadow: 0 0 0 3px
+      ${({ theme }) => hexToRgba(theme.input.borderColor.focus, 0.2)};
   }
 `;

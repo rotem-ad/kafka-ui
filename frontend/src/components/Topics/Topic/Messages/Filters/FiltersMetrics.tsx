@@ -28,8 +28,8 @@ const FiltersMetrics: FC<FiltersMetricsProps> = ({
     <FlexBox
       justifyContent="flex-end"
       alignItems="center"
-      gap="22px"
-      padding="16px 0"
+      gap="18px"
+      margin="0 0 0 auto"
     >
       <S.Message>{!isLiveMode(mode) && isFetching && phaseMessage}</S.Message>
       <S.MessageLoading isLive={isLiveMode(mode) && isFetching}>

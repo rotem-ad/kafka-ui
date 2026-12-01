@@ -277,7 +277,7 @@ const Filters: React.FC<FiltersProps> = ({
         gap="10px"
         alignItems="center"
         justifyContent="flex-start"
-        padding="8px 0 5px"
+        padding="8px 0 12px"
       >
         <Button
           buttonType="secondary"
@@ -306,6 +306,15 @@ const Filters: React.FC<FiltersProps> = ({
             </S.DeleteSmartFilterIcon>
           </S.ActiveSmartFilter>
         )}
+        {consumptionStats && (
+          <FiltersMetrics
+            mode={mode}
+            isFetching={isFetching}
+            phaseMessage={phaseMessage}
+            abortFetchData={abortFetchData}
+            consumptionStats={consumptionStats}
+          />
+        )}
       </FlexBox>
       <FiltersSideBar
         setClose={() => setCreatedEditedSmartId('')}
@@ -314,15 +323,6 @@ const Filters: React.FC<FiltersProps> = ({
         setFilterName={setCreatedEditedSmartId}
         filterName={createdEditedSmartId}
       />
-      {consumptionStats && (
-        <FiltersMetrics
-          mode={mode}
-          isFetching={isFetching}
-          phaseMessage={phaseMessage}
-          abortFetchData={abortFetchData}
-          consumptionStats={consumptionStats}
-        />
-      )}
     </FlexBox>
   );
 };

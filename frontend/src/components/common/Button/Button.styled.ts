@@ -61,10 +61,11 @@ const StyledButton = styled.button<ButtonProps>`
 
   &:disabled {
     cursor: not-allowed;
-    border-color: ${({ buttonType, theme }) =>
-      buttonType === 'text'
-        ? 'transparent'
-        : theme.button[buttonType].backgroundColor.disabled};
+    border-color: ${({ buttonType, theme }) => {
+      if (buttonType === 'text') return 'transparent';
+      if (buttonType === 'secondary') return theme.button.border.normal;
+      return theme.button[buttonType].backgroundColor.disabled;
+    }};
     background: ${({ buttonType, theme }) =>
       theme.button[buttonType].backgroundColor.disabled};
     color: ${({ buttonType, theme }) =>

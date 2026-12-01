@@ -4,7 +4,8 @@ export const Actions = styled.div`
   position: absolute;
   display: flex;
   align-items: center;
-  top: 8px;
+  top: 50%;
+  transform: translateY(-50%);
   right: 8px;
   gap: 8px;
 

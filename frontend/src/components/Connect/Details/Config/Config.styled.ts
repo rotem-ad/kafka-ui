@@ -1,7 +1,7 @@
 import styled from 'styled-components';
 
 export const ConnectEditWrapperStyled = styled.div`
-  margin: 16px;
+  margin: 16px ${({ theme }) => theme.layout.gutter};
 
   & form > *:last-child {
     margin-top: 16px;

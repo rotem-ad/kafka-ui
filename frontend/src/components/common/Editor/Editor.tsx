@@ -43,16 +43,17 @@ export default styled(Editor)`
   &.ace_editor {
     font-family: ${({ theme }) => theme.fonts.mono};
     line-height: 20px;
+    border: 1px solid ${({ theme }) => theme.layout.stuffBorderColor};
+    border-radius: ${({ theme }) => theme.radius.card};
   }
   &.ace-tomorrow {
     background: transparent;
     .ace_gutter {
-      background-color: ${({ theme }) =>
-        theme.ksqlDb.query.editor.layer.backgroundColor};
+      background-color: transparent;
+      border-right: 1px solid ${({ theme }) => theme.layout.stuffBorderColor};
     }
     .ace_gutter-active-line {
-      background-color: ${({ theme }) =>
-        theme.ksqlDb.query.editor.cell.backgroundColor};
+      background-color: transparent;
       color: ${({ theme }) => theme.default.color.normal};
     }
     .ace_scroller {
@@ -65,11 +66,13 @@ export default styled(Editor)`
       color: ${({ theme }) => theme.ksqlDb.query.editor.cursor};
     }
     .ace_active-line {
-      background-color: ${({ theme }) =>
-        theme.ksqlDb.query.editor.cell.backgroundColor};
+      background-color: ${({ theme, readOnly }) =>
+        readOnly
+          ? 'transparent'
+          : theme.ksqlDb.query.editor.activeLine.backgroundColor};
     }
     .ace_gutter-cell {
-      color: ${({ theme }) => theme.default.color.normal};
+      color: ${({ theme }) => theme.metrics.indicator.lightTextColor};
     }
     .ace_variable {
       color: ${({ theme }) => theme.json.key};

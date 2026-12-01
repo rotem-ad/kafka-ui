@@ -1,5 +1,6 @@
 import Input from 'components/common/Input/Input';
 import Select from 'components/common/Select/Select';
+import { hexToRgba } from 'theme/hexToRgba';
 import styled, { css } from 'styled-components';
 import DatePicker from 'react-datepicker';
 import EditIcon from 'components/common/Icons/EditIcon';
@@ -23,24 +24,27 @@ export const FilterModeTypeSelectorWrapper = styled.div`
   display: flex;
   & .select-wrapper {
     & > select {
-      border-radius: 4px 0 0 4px !important;
+      border-radius: ${({ theme }) => theme.radius.control} 0 0
+        ${({ theme }) => theme.radius.control} !important;
     }
   }
 `;
 
 export const OffsetSelector = styled(Input)`
-  border-radius: 0 4px 4px 0 !important;
+  border-radius: 0 ${({ theme }) => theme.radius.control}
+    ${({ theme }) => theme.radius.control} 0 !important;
   &::placeholder {
     color: ${({ theme }) => theme.input.color.normal};
   }
 `;
 
 export const DatePickerInput = styled(DatePicker)`
-  height: 32px;
+  height: ${({ theme }) => theme.controlHeight.M};
   border: 1px ${({ theme }) => theme.select.borderColor.normal} solid;
   border-left: none;
-  border-radius: 0 4px 4px 0;
-  font-size: 14px;
+  border-radius: 0 ${({ theme }) => theme.radius.control}
+    ${({ theme }) => theme.radius.control} 0;
+  font-size: 13px;
   width: 100%;
   padding-left: 12px;
   background-color: ${({ theme }) => theme.input.backgroundColor.normal};
@@ -49,7 +53,9 @@ export const DatePickerInput = styled(DatePicker)`
     color: ${({ theme }) => theme.input.color.normal};
   }
 
-  background-image: url('data:image/svg+xml,%3Csvg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg"%3E%3Cpath d="M1 1L5 5L9 1" stroke="%23454F54"/%3E%3C/svg%3E%0A') !important;
+  background-image: url('data:image/svg+xml,%3Csvg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg"%3E%3Cpath d="M1 1L5 5L9 1" stroke="%23${({
+    theme,
+  }) => theme.icons.dropdownArrowIcon.slice(1)}"/%3E%3C/svg%3E%0A') !important;
   background-repeat: no-repeat !important;
   background-position-x: 96% !important;
   background-position-y: 55% !important;
@@ -60,6 +66,9 @@ export const DatePickerInput = styled(DatePicker)`
   }
   &:focus {
     outline: none;
+    border-color: ${({ theme }) => theme.input.borderColor.focus};
+    box-shadow: 0 0 0 3px
+      ${({ theme }) => hexToRgba(theme.input.borderColor.focus, 0.2)};
   }
 `;
 

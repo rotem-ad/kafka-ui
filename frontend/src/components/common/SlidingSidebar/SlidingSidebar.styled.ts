@@ -25,8 +25,8 @@ export const Wrapper = styled.div<{ $open?: boolean }>(
 
 export const HeaderText = styled.div`
   ${({ theme }) => theme.heading?.base};
-  font-size: 24px;
-  line-height: 16px;
+  font-size: ${({ theme }) => theme.heading.variants[1].fontSize};
+  line-height: ${({ theme }) => theme.heading.variants[1].lineHeight};
 `;
 
 export const Header = styled.div`
@@ -34,7 +34,9 @@ export const Header = styled.div`
   justify-content: space-between;
   width: 100%;
   align-items: center;
-  padding: 20px;
+  height: 61px;
+  padding: 0 ${({ theme }) => theme.layout.gutter};
+  border-bottom: 1px solid ${({ theme }) => theme.layout.stuffBorderColor};
 `;
 
 export const CloseIconButtonWrapper = styled.button`
@@ -48,10 +50,10 @@ export const Content = styled.div<{ $open?: boolean }>(
   background-color: ${theme.default.backgroundColor};
   overflow-y: auto;
   position: absolute;
-  top: 65px;
+  top: 61px;
   bottom: 16px;
   left: 0;
   right: 0;
-  padding: 16px;
+  padding: 16px ${theme.layout.gutter};
 `
 );

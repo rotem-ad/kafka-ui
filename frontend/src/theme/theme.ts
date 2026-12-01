@@ -248,6 +248,15 @@ const buildTheme = (p: Palette) => ({
       blank: p.raised,
       custom: p.raised,
     },
+    text: {
+      error: p.danger,
+      success: p.ok,
+      warning: p.warn,
+      info: p.text,
+      loading: p.text,
+      blank: p.text,
+      custom: p.text,
+    },
     shadow: p.shadow,
   },
   circularAlert: {

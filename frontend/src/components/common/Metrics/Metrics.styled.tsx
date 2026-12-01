@@ -6,20 +6,21 @@ export const Wrapper = styled.div`
   display: flex;
   gap: 16px;
   flex-wrap: wrap;
+
+  & > * {
+    flex: 1 1 auto;
+  }
 `;
 
 export const IndicatorWrapper = styled.div`
   background-color: ${({ theme }) => theme.metrics.wrapper};
   min-height: 64px;
-  width: fit-content;
-  min-width: 140px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
   gap: 2px;
   padding: 10px 16px;
-  flex-grow: 1;
   color: ${({ theme }) => theme.default.color.normal};
   font-size: 16px;
   font-weight: 500;
@@ -43,8 +44,9 @@ export const IndicatorTitle = styled.div`
 `;
 
 export const IndicatorsWrapper = styled.div`
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  width: 100%;
   border: 1px solid ${({ theme }) => theme.layout.stuffBorderColor};
   border-radius: ${({ theme }) => theme.radius.card};
   overflow: hidden;
