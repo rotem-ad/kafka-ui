@@ -1,207 +1,221 @@
 import { hexToRgba } from 'theme/hexToRgba';
 
-const Colors = {
-  neutral: {
-    '0': '#FFFFFF',
-    '3': '#f9fafa',
-    '4': '#f0f0f0',
-    '5': '#F1F2F3',
-    '10': '#E3E6E8',
-    '15': '#D5DADD',
-    '20': '#C7CED1',
-    '25': '#C4C4C4',
-    '30': '#ABB5BA',
-    '40': '#8F9CA3',
-    '50': '#73848C',
-    '60': '#5C6970',
-    '70': '#454F54',
-    '75': '#394246',
-    '80': '#2F3639',
-    '85': '#22282A',
-    '87': '#1E2224',
-    '90': '#171A1C',
-    '95': '#0B0D0E',
-    '100': '#000',
-  },
-  transparency: {
-    '10': 'rgba(10, 10, 10, 0.1)',
-    '20': 'rgba(0, 0, 0, 0.1)',
-    '50': 'rgba(34, 41, 47, 0.5)',
-  },
-  green: {
-    '10': '#D6F5E0',
-    '15': '#C2F0D1',
-    '30': '#85E0A3',
-    '40': '#5CD685',
-    '50': '#33CC66',
-    '60': '#29A352',
-    '70': '#34C759',
-  },
-  brand: {
-    '0': '#FFFFFF',
-    '3': '#F9FAFA',
-    '5': '#F1F2F3',
-    '10': '#E3E6E8',
-    '15': '#D5DADD',
-    '20': '#C7CED1',
-    '30': '#ABB5BA',
-    '40': '#8F9CA3',
-    '50': '#73848C',
-    '60': '#5C6970',
-    '70': '#454F54',
-    '80': '#2F3639',
-    '85': '#22282A',
-    '90': '#171A1C',
-    '95': '#0B0D0E',
-  },
-  red: {
-    '10': '#FAD1D1',
-    '20': '#F5A3A3',
-    '50': '#E51A1A',
-    '52': '#E63B19',
-    '55': '#CF1717',
-    '60': '#B81414',
-  },
-  orange: {
-    '10': '#BF83401A',
-    '20': '#FF8D28',
-    '100': '#FF9D00',
-  },
-  yellow: {
-    '10': '#FFEECC',
-    '20': '#FFDD57',
-    '30': '#FFD439',
-  },
-  blue: {
-    '10': '#e3f2fd',
-    '20': '#bbdefb',
-    '30': '#90caf9',
-    '40': '#64b5f6',
-    '45': '#5865F2',
-    '50': '#5B67E3',
-    '60': '#7A7AB8',
-    '70': '#5959A6',
-    '80': '#3E3E74',
-  },
-  clusterColorPicker: {
-    transparent: 'transparent',
-    gray: '#E3E6E8',
-    red: '#E63B19',
-    orange: '#FF9D00',
-    lettuce: '#9DD926',
-    green: '#33CC33',
-    turquoise: '#40BF95',
-    blue: '#1A5DE5',
-    violet: '#6633CC',
-    pink: '#D926D9',
-  },
-  clusterMenuBackgroundColor: {
-    transparent: 'transparent',
-    gray: hexToRgba('#808080', 0.1),
-    red: hexToRgba('#BF4040', 0.1),
-    orange: hexToRgba('#BF8340', 0.1),
-    lettuce: hexToRgba('#93BF40', 0.1),
-    green: hexToRgba('#40BF40', 0.1),
-    turquoise: hexToRgba('#40BF95', 0.1),
-    blue: hexToRgba('#406ABF', 0.1),
-    violet: hexToRgba('#6A40BF', 0.1),
-    pink: hexToRgba('#BF40BF', 0.1),
-  },
+// Colors a user can pick for a cluster in the side menu. Same in both modes.
+const clusterColors = {
+  transparent: 'transparent',
+  gray: '#E3E6E8',
+  red: '#E63B19',
+  orange: '#FF9D00',
+  lettuce: '#9DD926',
+  green: '#33CC33',
+  turquoise: '#40BF95',
+  blue: '#1A5DE5',
+  violet: '#6633CC',
+  pink: '#D926D9',
 };
 
-const baseTheme = {
-  defaultIconColor: Colors.neutral[50],
+const clusterMenuColors = {
+  transparent: 'transparent',
+  gray: hexToRgba('#808080', 0.1),
+  red: hexToRgba('#BF4040', 0.1),
+  orange: hexToRgba('#BF8340', 0.1),
+  lettuce: hexToRgba('#93BF40', 0.1),
+  green: hexToRgba('#40BF40', 0.1),
+  turquoise: hexToRgba('#40BF95', 0.1),
+  blue: hexToRgba('#406ABF', 0.1),
+  violet: hexToRgba('#6A40BF', 0.1),
+  pink: hexToRgba('#BF40BF', 0.1),
+};
+
+// Semantic palette. Every component color below comes from one of these.
+const lightPalette = {
+  scheme: 'light',
+  bg: '#FFFFFF', // page
+  side: '#FAFAFA', // side menu
+  sunk: '#F5F5F5', // code, read-only fields, quiet panels
+  raised: '#FFFFFF', // dropdowns, modals
+  hover: '#FAFAFA', // table row hover
+  press: '#F2F2F2', // control hover
+  active: '#EBEBEB', // control pressed
+  line: '#EBEBEB',
+  line2: '#F2F2F2', // row dividers
+  lineStrong: '#D4D4D4', // control hover border
+  text: '#0A0A0A',
+  text2: '#333333',
+  muted: '#666666',
+  faint: '#707070',
+  disabled: '#A3A3A3',
+  primary: '#0A0A0A',
+  primaryText: '#FFFFFF',
+  primaryHover: '#262626',
+  primaryActive: '#404040',
+  primaryDisabled: '#EBEBEB',
+  selection: '#F0F6FF',
+  selectionLine: '#CFE0FF',
+  link: '#0062D1',
+  linkHover: '#0050AB',
+  focus: '#0062D1',
+  chip: '#F2F2F2',
+  chipText: '#333333',
+  chipHover: '#EBEBEB',
+  ok: '#0F7B3D',
+  okBg: '#E9F6EE',
+  okDot: '#16A34A',
+  warn: '#8A5300',
+  warnBg: '#FFF4D6',
+  warnDot: '#E5A000',
+  danger: '#C62828',
+  dangerBg: '#FDECEC',
+  dangerSolid: '#C62828',
+  dangerSolidHover: '#A82020',
+  dangerSolidActive: '#8E1A1A',
+  dangerSolidDisabled: '#F2B8B8',
+  orange: '#B4410A',
+  jsonKey: '#0062D1',
+  jsonString: '#0F7B3D',
+  jsonNumber: '#B4410A',
+  jsonPunct: '#707070',
+  switchOff: '#C2C2C2',
+  switchOffHover: '#A8A8A8',
+  switchKnob: '#FFFFFF',
+  tooltip: '#0A0A0A',
+  tooltipText: '#FFFFFF',
+  overlay: 'rgba(0, 0, 0, 0.32)',
+  shadow: 'rgba(0, 0, 0, 0.08)',
+};
+
+type Palette = typeof lightPalette;
+
+const darkPalette: Palette = {
+  scheme: 'dark',
+  bg: '#0A0A0A',
+  side: '#0F0F10',
+  sunk: '#141416',
+  raised: '#161618',
+  hover: '#111113',
+  press: '#1A1A1C',
+  active: '#232326',
+  line: '#232326',
+  line2: '#1A1A1C',
+  lineStrong: '#36363B',
+  text: '#EDEDED',
+  text2: '#D4D4D4',
+  muted: '#A1A1A1',
+  faint: '#8A8A8A',
+  disabled: '#5A5A5E',
+  primary: '#EDEDED',
+  primaryText: '#0A0A0A',
+  primaryHover: '#FFFFFF',
+  primaryActive: '#D4D4D4',
+  primaryDisabled: '#232326',
+  selection: '#0E1A2B',
+  selectionLine: '#1F3A5F',
+  link: '#52A8FF',
+  linkHover: '#7CB7FF',
+  focus: '#52A8FF',
+  chip: '#1F1F22',
+  chipText: '#D4D4D4',
+  chipHover: '#2A2A2E',
+  ok: '#3FCF8E',
+  okBg: '#0E2A1D',
+  okDot: '#3FCF8E',
+  warn: '#F5B83D',
+  warnBg: '#2E2205',
+  warnDot: '#F5B83D',
+  danger: '#FF6166',
+  dangerBg: '#2C1214',
+  dangerSolid: '#D93036',
+  dangerSolidHover: '#E5484D',
+  dangerSolidActive: '#B8262B',
+  dangerSolidDisabled: '#4A1C1E',
+  orange: '#F5A35C',
+  jsonKey: '#7CB7FF',
+  jsonString: '#62D6A0',
+  jsonNumber: '#F5A35C',
+  jsonPunct: '#8A8A8A',
+  switchOff: '#3A3A3F',
+  switchOffHover: '#4A4A50',
+  switchKnob: '#0A0A0A',
+  tooltip: '#EDEDED',
+  tooltipText: '#0A0A0A',
+  overlay: 'rgba(0, 0, 0, 0.6)',
+  shadow: 'rgba(0, 0, 0, 0.5)',
+};
+
+const fonts = {
+  sans: "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+  mono: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
+};
+
+const radius = {
+  control: '6px',
+  chip: '6px',
+  card: '8px',
+};
+
+const buildTheme = (p: Palette) => ({
+  colorScheme: p.scheme,
+  fonts,
+  radius,
+  defaultIconColor: p.faint,
   auth_page: {
-    backgroundColor: Colors.brand[0],
-    fontFamily: 'Inter, sans-serif',
+    backgroundColor: p.bg,
+    fontFamily: fonts.sans,
     header: {
-      cellBorderColor: Colors.brand[10],
-      LogoBgColor: Colors.brand[90],
-      LogoTextColor: Colors.brand[0],
+      cellBorderColor: p.line,
+      LogoBgColor: p.text,
+      LogoTextColor: p.bg,
     },
     signIn: {
-      titleColor: Colors.brand[90],
-      errorMessage: {
-        color: Colors.red[52],
-      },
-      label: {
-        color: Colors.brand[70],
-      },
+      titleColor: p.text,
+      errorMessage: { color: p.danger },
+      label: { color: p.text2 },
       authCard: {
-        borderRadius: '16px',
-        borderColor: Colors.brand[10],
-        backgroundColor: Colors.brand[0],
-        serviceNamecolor: Colors.brand[90],
-        serviceTextColor: Colors.brand[50],
+        borderRadius: '12px',
+        borderColor: p.line,
+        backgroundColor: p.raised,
+        serviceNamecolor: p.text,
+        serviceTextColor: p.muted,
       },
     },
     footer: {
       fontSize: '12px',
-      span: {
-        color: Colors.brand[70],
-        fontWeight: 500,
-      },
-      p: {
-        color: Colors.brand[50],
-        fontWeight: 400,
-      },
+      span: { color: p.text2, fontWeight: 500 },
+      p: { color: p.muted, fontWeight: 400 },
     },
-    icons: {
-      githubColor: Colors.brand[90],
-    },
+    icons: { githubColor: p.text },
   },
   heading: {
-    h1: {
-      color: Colors.neutral[90],
-    },
-    h3: {
-      color: Colors.neutral[50],
-      fontSize: '14px',
-    },
-    h4: Colors.neutral[90],
+    h1: { color: p.text },
+    h3: { color: p.muted, fontSize: '13px' },
+    h4: p.text,
     base: {
-      fontFamily: 'Inter, sans-serif',
+      fontFamily: fonts.sans,
       fontStyle: 'normal',
-      fontWeight: 500,
-      color: Colors.neutral[100],
+      fontWeight: 600,
+      color: p.text,
     },
     variants: {
-      1: {
-        fontSize: '20px',
-        lineHeight: '32px',
-      },
-      2: {
-        fontSize: '20px',
-        lineHeight: '32px',
-      },
+      1: { fontSize: '20px', lineHeight: '28px' },
+      2: { fontSize: '16px', lineHeight: '24px' },
       3: {
-        fontSize: '16px',
-        lineHeight: '24px',
-        fontWeight: 400,
-        marginBottom: '16px',
-      },
-      4: {
         fontSize: '14px',
         lineHeight: '20px',
-        fontWeight: 500,
+        fontWeight: 600,
+        marginBottom: '12px',
       },
-      5: {
-        fontSize: '12px',
-        lineHeight: '16px',
-      },
-      6: {
-        fontSize: '12px',
-        lineHeight: '16px',
-      },
+      4: { fontSize: '13px', lineHeight: '20px', fontWeight: 600 },
+      5: { fontSize: '12px', lineHeight: '16px' },
+      6: { fontSize: '12px', lineHeight: '16px' },
     },
   },
   code: {
-    backgroundColor: Colors.neutral[5],
-    color: Colors.red[55],
+    backgroundColor: p.sunk,
+    color: p.text2,
   },
   checkbox: {
-    label: Colors.neutral[50],
-    hint: Colors.neutral[50],
+    label: p.muted,
+    hint: p.muted,
   },
   breakpoints: {
     S: 768,
@@ -210,962 +224,246 @@ const baseTheme = {
   },
   layout: {
     minWidth: '1200px',
-    navBarWidth: '240px',
-    navBarHeight: '51px',
+    navBarWidth: '232px',
+    navBarHeight: '48px',
     rightSidebarWidth: '70vw',
     filtersSidebarWidth: '300px',
-
-    mainBackgroundColor: Colors.brand[0],
-    stuffColor: Colors.neutral[5],
-    stuffBorderColor: Colors.neutral[10],
-    overlay: {
-      backgroundColor: Colors.neutral[50],
-    },
-    socialLink: Colors.neutral[20],
+    mainBackgroundColor: p.bg,
+    stuffColor: p.sunk,
+    stuffBorderColor: p.line,
+    overlay: { backgroundColor: p.faint },
+    socialLink: p.faint,
   },
   alert: {
     color: {
-      error: Colors.red[10],
-      success: Colors.green[10],
-      warning: Colors.yellow[10],
-      info: Colors.neutral[10],
-      loading: Colors.neutral[10],
-      blank: Colors.neutral[10],
-      custom: Colors.neutral[10],
+      error: p.dangerBg,
+      success: p.okBg,
+      warning: p.warnBg,
+      info: p.raised,
+      loading: p.raised,
+      blank: p.raised,
+      custom: p.raised,
     },
-    shadow: Colors.transparency[20],
+    shadow: p.shadow,
   },
   circularAlert: {
     color: {
-      error: Colors.red[50],
-      success: Colors.green[40],
-      warning: Colors.yellow[10],
-      info: Colors.neutral[10],
+      error: p.danger,
+      success: p.okDot,
+      warning: p.warnDot,
+      info: p.faint,
     },
   },
-  connectEditWarning: Colors.yellow[10],
+  connectEditWarning: p.warnBg,
   lastestVersionItem: {
-    metaDataLabel: {
-      color: Colors.neutral[50],
-    },
+    metaDataLabel: { color: p.muted },
   },
   icons: {
-    chevronDownIcon: Colors.neutral[0],
+    chevronDownIcon: p.primaryText,
     editIcon: {
-      normal: Colors.neutral[30],
-      hover: Colors.neutral[90],
-      active: Colors.neutral[100],
-      border: Colors.neutral[10],
+      normal: p.faint,
+      hover: p.text,
+      active: p.text,
+      border: p.line,
     },
     closeIcon: {
-      normal: Colors.neutral[30],
-      hover: Colors.neutral[90],
-      active: Colors.neutral[100],
-      border: Colors.neutral[10],
+      normal: p.faint,
+      hover: p.text,
+      active: p.text,
+      border: p.line,
     },
-    cancelIcon: Colors.neutral[30],
-    autoIcon: Colors.neutral[95],
-    fileIcon: Colors.neutral[90],
-    clockIcon: Colors.neutral[90],
-    arrowDownIcon: Colors.neutral[90],
-    moonIcon: Colors.neutral[95],
-    sunIcon: Colors.neutral[95],
-    infoIcon: Colors.neutral[30],
-    closeCircleIcon: Colors.neutral[30],
-    deleteIcon: Colors.red[20],
-    warningIcon: Colors.yellow[30],
-    warningRedIcon: {
-      rectFill: Colors.red[10],
-      pathFill: Colors.red[50],
-    },
-    messageToggleIcon: {
-      normal: Colors.brand[30],
-      hover: Colors.brand[40],
-      active: Colors.brand[50],
-    },
-    verticalElipsisIcon: Colors.neutral[50],
-    liveIcon: {
-      circleBig: Colors.red[10],
-      circleSmall: Colors.red[50],
-    },
-    newFilterIcon: Colors.brand[50],
-    closeModalIcon: Colors.neutral[25],
-    savedIcon: Colors.brand[50],
-    dropdownArrowIcon: Colors.neutral[50],
-    github: {
-      hover: Colors.neutral[90],
-      active: Colors.neutral[70],
-    },
-    discord: {
-      normal: Colors.neutral[20],
-      hover: Colors.blue[45],
-      active: '#B8BEF9',
-    },
-    producthunt: {
-      normal: Colors.neutral[20],
-      hover: '#FF6154',
-      active: '#FFBDB8',
-    },
-    menuIcon: Colors.brand[70],
-    filterIcon: {
-      normal: Colors.brand[70],
-    },
-    ftsIcon: {
-      normal: Colors.neutral[30],
-      active: Colors.brand[70],
-    },
+    cancelIcon: p.faint,
+    autoIcon: p.muted,
+    fileIcon: p.muted,
+    clockIcon: p.muted,
+    arrowDownIcon: p.muted,
+    moonIcon: p.muted,
+    sunIcon: p.muted,
+    infoIcon: p.faint,
+    closeCircleIcon: p.faint,
+    deleteIcon: p.danger,
+    warningIcon: p.warnDot,
+    warningRedIcon: { rectFill: p.dangerBg, pathFill: p.danger },
+    messageToggleIcon: { normal: p.faint, hover: p.muted, active: p.text },
+    verticalElipsisIcon: p.muted,
+    liveIcon: { circleBig: p.dangerBg, circleSmall: p.danger },
+    newFilterIcon: p.muted,
+    closeModalIcon: p.faint,
+    savedIcon: p.muted,
+    dropdownArrowIcon: p.faint,
+    github: { hover: p.text, active: p.muted },
+    discord: { normal: p.faint, hover: '#5865F2', active: '#B8BEF9' },
+    producthunt: { normal: p.faint, hover: '#FF6154', active: '#FFBDB8' },
+    menuIcon: p.text,
+    filterIcon: { normal: p.muted },
+    ftsIcon: { normal: p.faint, active: p.text },
   },
   textArea: {
     borderColor: {
-      normal: Colors.neutral[30],
-      hover: Colors.neutral[50],
-      focus: Colors.neutral[70],
-      disabled: Colors.neutral[10],
+      normal: p.line,
+      hover: p.lineStrong,
+      focus: p.focus,
+      disabled: p.line2,
     },
     color: {
       placeholder: {
-        normal: Colors.neutral[30],
-        focus: {
-          normal: 'transparent',
-          readOnly: Colors.neutral[30],
-        },
+        normal: p.faint,
+        focus: { normal: 'transparent', readOnly: p.faint },
       },
-      disabled: Colors.neutral[30],
-      readOnly: Colors.neutral[90],
+      disabled: p.disabled,
+      readOnly: p.text,
     },
-    backgroundColor: {
-      readOnly: Colors.neutral[5],
-    },
+    backgroundColor: { readOnly: p.sunk },
   },
   tag: {
     backgroundColor: {
-      green: Colors.green[10],
-      gray: Colors.neutral[5],
-      yellow: Colors.yellow[10],
-      white: Colors.neutral[10],
-      red: Colors.red[10],
-      blue: Colors.blue[10],
-      secondary: Colors.neutral[15],
+      green: p.okBg,
+      gray: p.chip,
+      yellow: p.warnBg,
+      white: p.chip,
+      red: p.dangerBg,
+      blue: p.selection,
+      secondary: p.chipHover,
     },
-    color: Colors.neutral[90],
+    color: p.chipText,
   },
   switch: {
-    unchecked: Colors.brand[30],
-    hover: Colors.neutral[40],
-    checked: Colors.brand[90],
-    circle: Colors.neutral[0],
-    disabled: Colors.brand[10],
-    checkedIcon: {
-      backgroundColor: Colors.neutral[10],
-    },
+    unchecked: p.switchOff,
+    hover: p.switchOffHover,
+    checked: p.primary,
+    circle: p.switchKnob,
+    disabled: p.line,
+    checkedIcon: { backgroundColor: p.line },
   },
   pageLoader: {
-    borderColor: Colors.brand[90],
-    borderBottomColor: Colors.neutral[0],
+    borderColor: p.text,
+    borderBottomColor: p.bg,
   },
-  topicFormLabel: {
-    color: Colors.neutral[50],
-  },
+  topicFormLabel: { color: p.muted },
   dangerZone: {
-    borderColor: Colors.red[60],
-    color: {
-      title: Colors.red[50],
-      warningMessage: Colors.neutral[50],
-    },
+    borderColor: p.danger,
+    color: { title: p.danger, warningMessage: p.muted },
   },
-  configList: {
-    color: Colors.neutral[30],
-  },
-  tooltip: {
-    bg: Colors.neutral[80],
-    text: Colors.neutral[0],
-  },
+  configList: { color: p.faint },
+  tooltip: { bg: p.tooltip, text: p.tooltipText },
   topicsList: {
-    color: {
-      normal: Colors.neutral[90],
-      hover: Colors.neutral[50],
-      active: Colors.neutral[90],
-    },
-    backgroundColor: {
-      hover: Colors.neutral[5],
-      active: Colors.neutral[10],
-    },
+    color: { normal: p.text, hover: p.muted, active: p.text },
+    backgroundColor: { hover: p.press, active: p.active },
   },
   statistics: {
-    createdAtColor: Colors.neutral[50],
-    progressPctColor: Colors.neutral[100],
+    createdAtColor: p.muted,
+    progressPctColor: p.text,
   },
   progressBar: {
-    backgroundColor: Colors.neutral[3],
-    compleatedColor: Colors.green[40],
-    borderColor: Colors.neutral[10],
+    backgroundColor: p.sunk,
+    compleatedColor: p.okDot,
+    borderColor: p.line,
   },
   clusterConfigForm: {
-    inputHintText: {
-      secondary: Colors.neutral[60],
-    },
-    groupField: {
-      backgroundColor: Colors.neutral[3],
-    },
-    fileInput: {
-      color: Colors.neutral[85],
-    },
+    inputHintText: { secondary: p.muted },
+    groupField: { backgroundColor: p.side },
+    fileInput: { color: p.text },
   },
-};
-
-export const theme = {
-  ...baseTheme,
   alertBadge: {
-    background: Colors.orange[10],
-    content: {
-      color: Colors.neutral[90],
-    },
-    icon: {
-      color: Colors.orange[100],
-    },
+    background: p.warnBg,
+    content: { color: p.text },
+    icon: { color: p.warnDot },
   },
   kafkaConectClusters: {
-    statistics: {
-      background: Colors.neutral[5],
-    },
+    statistics: { background: p.bg },
     statistic: {
-      background: Colors.neutral[0],
-      count: {
-        color: Colors.neutral[90],
-      },
-      header: {
-        color: Colors.neutral[50],
-      },
+      background: p.bg,
+      count: { color: p.text },
+      header: { color: p.muted },
     },
   },
-  logo: {
-    color: Colors.brand[90],
-  },
+  logo: { color: p.text },
   version: {
-    currentVersion: {
-      color: Colors.neutral[30],
-    },
-    commitLink: {
-      color: Colors.neutral[80],
-    },
+    currentVersion: { color: p.faint },
+    commitLink: { color: p.muted },
   },
   default: {
-    color: {
-      normal: Colors.neutral[90],
-    },
-    backgroundColor: Colors.brand[0],
+    color: { normal: p.text },
+    backgroundColor: p.bg,
     transparentColor: 'transparent',
   },
-  link: {
-    color: Colors.brand[50],
-    hoverColor: Colors.brand[60],
-  },
-  user: {
-    color: Colors.brand[70],
-    hoverColor: Colors.brand[50],
-  },
-  hr: {
-    backgroundColor: Colors.neutral[5],
-  },
+  link: { color: p.link, hoverColor: p.linkHover },
+  user: { color: p.text2, hoverColor: p.muted },
+  hr: { backgroundColor: p.line2 },
   pageHeading: {
     height: '64px',
-    dividerColor: Colors.neutral[30],
-    title: {
-      color: Colors.brand[50],
-    },
-    backLink: {
-      color: {
-        normal: Colors.brand[70],
-        hover: Colors.brand[60],
-      },
-    },
+    dividerColor: p.faint,
+    title: { color: p.muted },
+    backLink: { color: { normal: p.muted, hover: p.text } },
   },
-  panelColor: {
-    borderTop: 'none',
-  },
+  panelColor: { borderTop: 'none' },
   dropdown: {
-    backgroundColor: Colors.brand[0],
-    borderColor: Colors.brand[10],
-    shadow: Colors.transparency[20],
+    backgroundColor: p.raised,
+    borderColor: p.line,
+    shadow: p.shadow,
     item: {
-      color: {
-        normal: Colors.neutral[90],
-        danger: Colors.red[60],
-      },
-      backgroundColor: {
-        default: Colors.neutral[0],
-        hover: Colors.neutral[5],
-      },
+      color: { normal: p.text, danger: p.danger },
+      backgroundColor: { default: p.raised, hover: p.press },
     },
     button: {
-      backgroundColor: {
-        default: 'transparent',
-        hover: Colors.neutral[20],
-      },
+      backgroundColor: { default: 'transparent', hover: p.press },
     },
   },
   ksqlDb: {
     query: {
       editor: {
-        readonly: {
-          background: Colors.neutral[3],
-        },
-        activeLine: {
-          backgroundColor: Colors.neutral[5],
-        },
-        cell: {
-          backgroundColor: Colors.neutral[10],
-        },
-        layer: {
-          backgroundColor: Colors.neutral[5],
-        },
-        cursor: Colors.neutral[90],
-        variable: Colors.red[50],
-        aceString: Colors.green[60],
-        codeMarker: Colors.yellow[20],
+        readonly: { background: p.sunk },
+        activeLine: { backgroundColor: p.press },
+        cell: { backgroundColor: p.line },
+        layer: { backgroundColor: p.press },
+        cursor: p.text,
+        variable: p.danger,
+        aceString: p.jsonString,
+        codeMarker: p.warnBg,
       },
     },
   },
   button: {
     primary: {
       backgroundColor: {
-        normal: Colors.brand[80],
-        hover: Colors.brand[90],
-        active: Colors.brand[70],
-        disabled: Colors.brand[50],
+        normal: p.primary,
+        hover: p.primaryHover,
+        active: p.primaryActive,
+        disabled: p.primaryDisabled,
       },
       color: {
-        normal: Colors.brand[0],
-        hover: Colors.brand[0],
-        active: Colors.brand[0],
-        disabled: Colors.brand[30],
+        normal: p.primaryText,
+        hover: p.primaryText,
+        active: p.primaryText,
+        disabled: p.disabled,
       },
     },
     secondary: {
       backgroundColor: {
-        normal: Colors.brand[5],
-        hover: Colors.brand[10],
-        active: Colors.brand[15],
-        disabled: Colors.brand[5],
+        normal: p.bg,
+        hover: p.press,
+        active: p.active,
+        disabled: p.bg,
       },
       color: {
-        normal: Colors.brand[90],
-        hover: Colors.brand[90],
-        active: Colors.brand[90],
-        disabled: Colors.brand[30],
+        normal: p.text,
+        hover: p.text,
+        active: p.text,
+        disabled: p.disabled,
       },
     },
     danger: {
       backgroundColor: {
-        normal: Colors.red[50],
-        hover: Colors.red[55],
-        active: Colors.red[60],
-        disabled: Colors.red[20],
+        normal: p.dangerSolid,
+        hover: p.dangerSolidHover,
+        active: p.dangerSolidActive,
+        disabled: p.dangerSolidDisabled,
       },
       color: {
-        normal: Colors.brand[0],
-        hover: Colors.brand[0],
-        active: Colors.brand[0],
-        disabled: Colors.red[10],
-      },
-    },
-    text: {
-      backgroundColor: {
-        normal: Colors.brand[0],
-        hover: Colors.brand[0],
-        active: Colors.brand[0],
-        disabled: Colors.brand[0],
-      },
-      color: {
-        normal: Colors.brand[70],
-        hover: Colors.brand[90],
-        active: Colors.brand[50],
-        disabled: Colors.brand[40],
-      },
-    },
-    height: {
-      S: '24px',
-      M: '32px',
-      L: '40px',
-    },
-    fontSize: {
-      S: '14px',
-      M: '14px',
-      L: '16px',
-    },
-  },
-  chips: {
-    backgroundColor: {
-      normal: Colors.neutral[5],
-      hover: Colors.neutral[10],
-      active: Colors.neutral[50],
-      hoverActive: Colors.neutral[60],
-    },
-    color: {
-      normal: Colors.neutral[70],
-      hover: Colors.neutral[70],
-      active: Colors.neutral[0],
-      hoverActive: Colors.neutral[0],
-    },
-  },
-  menu: {
-    header: {
-      backgroundColor: Colors.brand[0],
-    },
-    primary: {
-      backgroundColor: {
-        normal: 'transparent',
-        hover: 'transparent',
-        active: 'transparent',
-      },
-      color: {
-        normal: Colors.neutral[50],
-        hover: Colors.neutral[90],
-        active: Colors.neutral[95],
-      },
-      statusIconColor: {
-        online: Colors.green[40],
-        offline: Colors.red[50],
-        initializing: Colors.yellow[20],
-      },
-      chevronIconColor: hexToRgba(Colors.brand[95], 0.5),
-      fontWeight: 500,
-    },
-    secondary: {
-      backgroundColor: {
-        normal: hexToRgba(Colors.brand[95], 0),
-        hover: hexToRgba(Colors.brand[95], 0.03),
-        active: hexToRgba(Colors.brand[95], 0.05),
-      },
-      color: {
-        normal: Colors.brand[50],
-        hover: Colors.brand[90],
-        active: Colors.brand[90],
-      },
-      fontWeight: 400,
-    },
-  },
-  clusterMenu: {
-    backgroundColor: Colors.clusterMenuBackgroundColor,
-  },
-  schema: {
-    backgroundColor: {
-      tr: Colors.neutral[5],
-      div: Colors.neutral[0],
-      p: Colors.neutral[80],
-      textarea: Colors.neutral[3],
-    },
-  },
-  modal: {
-    color: Colors.neutral[80],
-    backgroundColor: Colors.neutral[0],
-    border: {
-      top: Colors.neutral[5],
-      bottom: Colors.neutral[5],
-      contrast: Colors.neutral[30],
-    },
-    overlay: Colors.transparency[10],
-    shadow: Colors.transparency[20],
-    contentColor: Colors.neutral[70],
-  },
-  confirmModal: {
-    backgroundColor: Colors.neutral[0],
-  },
-  table: {
-    actionBar: {
-      backgroundColor: Colors.neutral[0],
-    },
-    th: {
-      backgroundColor: {
-        normal: Colors.neutral[0],
-      },
-      color: {
-        sortable: Colors.neutral[30],
-        normal: Colors.neutral[60],
-        hover: Colors.brand[50],
-        active: Colors.brand[50],
-      },
-      previewColor: {
-        normal: Colors.brand[50],
-      },
-    },
-    td: {
-      borderTop: Colors.neutral[5],
-      color: {
-        normal: Colors.neutral[90],
-      },
-    },
-    tr: {
-      backgroundColor: {
-        normal: Colors.neutral[0],
-        hover: Colors.neutral[5],
-      },
-    },
-    link: {
-      color: {
-        normal: Colors.neutral[90],
-        hover: Colors.neutral[50],
-        active: Colors.neutral[90],
-      },
-    },
-    colored: {
-      color: {
-        attention: Colors.red[50],
-        warning: Colors.yellow[20],
-      },
-    },
-    expander: {
-      normal: Colors.brand[30],
-      hover: Colors.brand[40],
-      active: Colors.brand[50],
-      disabled: Colors.neutral[10],
-    },
-    pagination: {
-      button: {
-        background: Colors.neutral[90],
-        border: Colors.neutral[80],
-      },
-      info: Colors.neutral[90],
-    },
-    filter: {
-      multiSelect: {
-        value: {
-          color: Colors.neutral[90],
-        },
-        closeIcon: {},
-        filterIcon: {
-          fill: {
-            normal: Colors.neutral[30],
-            active: Colors.neutral[90],
-            hover: Colors.neutral[90],
-          },
-        },
-      },
-    },
-    resizer: {
-      background: {
-        normal: Colors.neutral[30],
-        active: Colors.neutral[90],
-        hover: Colors.neutral[90],
-      },
-    },
-  },
-  primaryTab: {
-    height: '41px',
-    color: {
-      normal: Colors.neutral[50],
-      hover: Colors.neutral[90],
-      active: Colors.neutral[90],
-      disabled: Colors.neutral[20],
-    },
-    borderColor: {
-      active: Colors.brand[50],
-      nav: Colors.neutral[5],
-    },
-  },
-  secondaryTab: {
-    backgroundColor: {
-      normal: Colors.neutral[0],
-      hover: Colors.neutral[5],
-      active: Colors.neutral[10],
-    },
-    color: {
-      normal: Colors.neutral[50],
-      hover: Colors.neutral[90],
-      active: Colors.neutral[90],
-    },
-  },
-  select: {
-    backgroundColor: {
-      normal: Colors.neutral[0],
-      hover: Colors.neutral[5],
-      active: Colors.neutral[10],
-    },
-    color: {
-      normal: Colors.neutral[70],
-      hover: Colors.neutral[90],
-      active: Colors.neutral[90],
-      disabled: Colors.neutral[30],
-    },
-    borderColor: {
-      normal: Colors.neutral[30],
-      hover: Colors.neutral[50],
-      active: Colors.neutral[70],
-      disabled: Colors.neutral[10],
-    },
-    optionList: {
-      borderColor: Colors.neutral[10],
-      scrollbar: {
-        backgroundColor: Colors.neutral[30],
-      },
-    },
-    multiSelectOption: {
-      checkbox: {
-        backgroundColor: Colors.neutral[0],
-        borderColor: Colors.neutral[50],
-      },
-    },
-    label: Colors.neutral[50],
-  },
-  input: {
-    borderColor: {
-      normal: Colors.neutral[30],
-      hover: Colors.neutral[50],
-      focus: Colors.neutral[70],
-      disabled: Colors.neutral[10],
-    },
-    color: {
-      normal: Colors.neutral[90],
-      placeholder: {
-        normal: Colors.neutral[30],
-        readOnly: Colors.neutral[30],
-      },
-      disabled: Colors.neutral[30],
-      readOnly: Colors.neutral[90],
-    },
-    backgroundColor: {
-      normal: Colors.neutral[0],
-      readOnly: Colors.neutral[5],
-      disabled: Colors.neutral[0],
-    },
-    error: Colors.red[50],
-    icon: {
-      color: Colors.neutral[70],
-      hover: Colors.neutral[90],
-    },
-    label: {
-      color: Colors.neutral[70],
-    },
-  },
-  metrics: {
-    backgroundColor: Colors.neutral[5],
-    sectionTitle: Colors.neutral[90],
-    indicator: {
-      titleColor: Colors.neutral[50],
-      warningTextColor: Colors.red[50],
-      lightTextColor: Colors.neutral[30],
-    },
-    wrapper: Colors.neutral[0],
-    filters: {
-      color: {
-        icon: Colors.neutral[90],
-        normal: Colors.neutral[50],
-      },
-    },
-  },
-  scrollbar: {
-    trackColor: {
-      normal: Colors.neutral[5],
-      active: Colors.neutral[5],
-    },
-    thumbColor: {
-      normal: Colors.neutral[15],
-      active: Colors.neutral[50],
-    },
-  },
-  consumerTopicContent: {
-    td: {
-      backgroundColor: Colors.neutral[5],
-    },
-  },
-  topicMetaData: {
-    backgroundColor: Colors.neutral[5],
-    color: {
-      label: Colors.neutral[50],
-      value: Colors.neutral[80],
-      meta: Colors.neutral[30],
-    },
-    liderReplica: {
-      color: Colors.green[60],
-    },
-    outOfSync: {
-      color: Colors.red[50],
-    },
-  },
-  viewer: {
-    wrapper: {
-      backgroundColor: Colors.neutral[3],
-      color: Colors.neutral[80],
-    },
-  },
-  activeFilter: {
-    color: Colors.neutral[70],
-    backgroundColor: Colors.neutral[5],
-  },
-  savedFilter: {
-    filterName: Colors.neutral[90],
-    color: Colors.neutral[30],
-  },
-  editFilter: {
-    textColor: Colors.brand[50],
-    deleteIconColor: Colors.brand[50],
-  },
-  acl: {
-    table: {
-      deleteIcon: Colors.neutral[50],
-    },
-    create: {
-      radioButtons: {
-        green: {
-          normal: {
-            background: Colors.neutral[0],
-            text: Colors.neutral[50],
-            border: Colors.neutral[10],
-          },
-          active: {
-            background: Colors.green[50],
-            text: Colors.neutral[0],
-            border: Colors.green[50],
-          },
-          hover: {
-            background: Colors.green[50],
-            text: Colors.neutral[0],
-            border: Colors.green[50],
-          },
-        },
-        gray: {
-          normal: {
-            background: Colors.neutral[0],
-            text: Colors.neutral[50],
-            border: Colors.neutral[10],
-          },
-          active: {
-            background: Colors.neutral[10],
-            text: Colors.neutral[90],
-            border: Colors.neutral[10],
-          },
-          hover: {
-            background: Colors.neutral[10],
-            text: Colors.neutral[50],
-            border: Colors.neutral[10],
-          },
-        },
-        red: {
-          normal: {
-            background: Colors.neutral[0],
-            text: Colors.neutral[50],
-            border: Colors.neutral[10],
-          },
-          active: {
-            background: Colors.red[50],
-            text: Colors.neutral[0],
-            border: Colors.red[50],
-          },
-          hover: {
-            background: Colors.red[50],
-            text: Colors.neutral[0],
-            border: Colors.red[50],
-          },
-        },
-      },
-    },
-  },
-  clusterColorPicker: {
-    backgroundColor: Colors.clusterColorPicker,
-    outline: Colors.brand[80],
-    transparentCircle: {
-      border: Colors.brand[10],
-      cross: Colors.brand[30],
-    },
-  },
-  lag: {
-    down: Colors.green[70],
-    up: Colors.orange[20],
-    same: Colors.neutral[90],
-    none: Colors.neutral[90],
-  },
-};
-
-export type ThemeType = typeof theme;
-export type ClusterColorKey =
-  keyof ThemeType['clusterColorPicker']['backgroundColor'];
-
-export const darkTheme: ThemeType = {
-  ...baseTheme,
-  alertBadge: {
-    background: Colors.orange[10],
-    content: {
-      color: Colors.neutral[0],
-    },
-    icon: {
-      color: Colors.orange[100],
-    },
-  },
-  kafkaConectClusters: {
-    statistics: {
-      background: Colors.neutral[95],
-    },
-    statistic: {
-      background: Colors.neutral[90],
-      count: {
-        color: Colors.neutral[0],
-      },
-      header: {
-        color: Colors.neutral[50],
-      },
-    },
-  },
-  auth_page: {
-    backgroundColor: Colors.neutral[90],
-    fontFamily: baseTheme.auth_page.fontFamily,
-    header: {
-      cellBorderColor: Colors.brand[80],
-      LogoBgColor: Colors.brand[0],
-      LogoTextColor: Colors.brand[90],
-    },
-    signIn: {
-      ...baseTheme.auth_page.signIn,
-      titleColor: Colors.brand[0],
-      label: {
-        color: Colors.brand[30],
-      },
-      authCard: {
-        ...baseTheme.auth_page.signIn.authCard,
-        borderColor: Colors.brand[80],
-        backgroundColor: Colors.brand[85],
-        serviceNamecolor: Colors.brand[0],
-      },
-    },
-    footer: {
-      ...baseTheme.auth_page.footer,
-      span: {
-        color: Colors.brand[10],
-        fontWeight: 500,
-      },
-    },
-    icons: {
-      githubColor: Colors.brand[0],
-    },
-  },
-  logo: {
-    color: '#FDFDFD',
-  },
-  version: {
-    currentVersion: {
-      color: Colors.neutral[50],
-    },
-    commitLink: {
-      color: Colors.neutral[10],
-    },
-  },
-  default: {
-    color: {
-      normal: Colors.neutral[0],
-    },
-    backgroundColor: Colors.brand[90],
-    transparentColor: 'transparent',
-  },
-  link: {
-    color: Colors.brand[50],
-    hoverColor: Colors.brand[30],
-  },
-  user: {
-    color: Colors.brand[20],
-    hoverColor: Colors.brand[50],
-  },
-  hr: {
-    backgroundColor: Colors.neutral[80],
-  },
-  pageHeading: {
-    height: '64px',
-    dividerColor: Colors.neutral[50],
-    title: {
-      color: Colors.brand[50],
-    },
-    backLink: {
-      color: {
-        normal: Colors.brand[30],
-        hover: Colors.brand[15],
-      },
-    },
-  },
-  panelColor: {
-    borderTop: Colors.neutral[80],
-  },
-  dropdown: {
-    backgroundColor: Colors.brand[85],
-    borderColor: Colors.brand[70],
-    shadow: Colors.transparency[20],
-    item: {
-      color: {
-        normal: Colors.neutral[0],
-        danger: Colors.red[60],
-      },
-      backgroundColor: {
-        default: Colors.neutral[85],
-        hover: Colors.neutral[80],
-      },
-    },
-    button: {
-      backgroundColor: {
-        default: 'transparent',
-        hover: Colors.neutral[70],
-      },
-    },
-  },
-  ksqlDb: {
-    query: {
-      editor: {
-        readonly: {
-          background: Colors.neutral[3],
-        },
-        activeLine: {
-          backgroundColor: Colors.neutral[80],
-        },
-        cell: {
-          backgroundColor: Colors.neutral[75],
-        },
-        layer: {
-          backgroundColor: Colors.neutral[80],
-        },
-        cursor: Colors.neutral[0],
-        variable: Colors.red[50],
-        aceString: Colors.green[60],
-        codeMarker: Colors.yellow[20],
-      },
-    },
-  },
-  button: {
-    primary: {
-      backgroundColor: {
-        normal: Colors.brand[10],
-        hover: Colors.brand[0],
-        active: Colors.brand[20],
-        disabled: Colors.brand[50],
-      },
-      color: {
-        normal: Colors.brand[90],
-        hover: Colors.brand[90],
-        active: Colors.brand[90],
-        disabled: Colors.brand[70],
-      },
-    },
-    secondary: {
-      backgroundColor: {
-        normal: Colors.brand[80],
-        hover: Colors.brand[70],
-        active: Colors.brand[60],
-        disabled: Colors.brand[80],
-      },
-      color: {
-        normal: Colors.brand[0],
-        hover: Colors.brand[0],
-        active: Colors.brand[0],
-        disabled: Colors.brand[70],
-      },
-    },
-    danger: {
-      backgroundColor: {
-        normal: Colors.red[50],
-        hover: Colors.red[55],
-        active: Colors.red[60],
-        disabled: Colors.red[20],
-      },
-      color: {
-        normal: Colors.brand[0],
-        hover: Colors.brand[0],
-        active: Colors.brand[0],
-        disabled: Colors.red[10],
+        normal: '#FFFFFF',
+        hover: '#FFFFFF',
+        active: '#FFFFFF',
+        disabled: p.bg,
       },
     },
     text: {
@@ -1176,489 +474,260 @@ export const darkTheme: ThemeType = {
         disabled: 'transparent',
       },
       color: {
-        normal: Colors.brand[10],
-        hover: Colors.brand[0],
-        active: Colors.brand[20],
-        disabled: Colors.brand[30],
+        normal: p.text2,
+        hover: p.text,
+        active: p.muted,
+        disabled: p.disabled,
       },
     },
-    height: {
-      S: '24px',
-      M: '32px',
-      L: '40px',
+    border: {
+      normal: p.line,
+      hover: p.lineStrong,
     },
-    fontSize: {
-      S: '14px',
-      M: '14px',
-      L: '16px',
-    },
+    height: { S: '24px', M: '30px', L: '36px' },
+    fontSize: { S: '12px', M: '13px', L: '14px' },
   },
   chips: {
     backgroundColor: {
-      normal: Colors.neutral[80],
-      hover: Colors.neutral[70],
-      active: Colors.neutral[50],
-      hoverActive: Colors.neutral[40],
+      normal: p.chip,
+      hover: p.chipHover,
+      active: p.primary,
+      hoverActive: p.primaryHover,
     },
     color: {
-      normal: Colors.neutral[0],
-      hover: Colors.neutral[0],
-      active: Colors.neutral[90],
-      hoverActive: Colors.neutral[90],
+      normal: p.chipText,
+      hover: p.chipText,
+      active: p.primaryText,
+      hoverActive: p.primaryText,
     },
   },
   menu: {
-    header: {
-      backgroundColor: Colors.brand[90],
-    },
+    header: { backgroundColor: p.bg },
     primary: {
       backgroundColor: {
         normal: 'transparent',
         hover: 'transparent',
         active: 'transparent',
       },
-      color: {
-        normal: Colors.brand[50],
-        hover: Colors.brand[0],
-        active: Colors.brand[20],
-      },
+      color: { normal: p.muted, hover: p.text, active: p.text },
       statusIconColor: {
-        online: Colors.green[40],
-        offline: Colors.red[50],
-        initializing: Colors.yellow[20],
+        online: p.okDot,
+        offline: p.danger,
+        initializing: p.warnDot,
       },
-      chevronIconColor: hexToRgba(Colors.brand[0], 0.5),
-      fontWeight: 500,
+      chevronIconColor: p.faint,
+      fontWeight: 600,
     },
     secondary: {
       backgroundColor: {
-        normal: hexToRgba(Colors.brand[0], 0),
-        hover: hexToRgba(Colors.brand[0], 0.05),
-        active: hexToRgba(Colors.brand[0], 0.1),
+        normal: 'transparent',
+        hover: p.press,
+        active: p.bg,
       },
-      color: {
-        normal: Colors.brand[40],
-        hover: Colors.brand[0],
-        active: Colors.brand[0],
-      },
-      fontWeight: 400,
+      color: { normal: p.muted, hover: p.text, active: p.text },
+      fontWeight: 500,
     },
+    side: p.side,
+    activeBorder: p.line,
   },
-  clusterMenu: {
-    backgroundColor: Colors.clusterMenuBackgroundColor,
-  },
+  clusterMenu: { backgroundColor: clusterMenuColors },
   schema: {
     backgroundColor: {
-      tr: Colors.neutral[5],
-      div: Colors.neutral[0],
-      p: Colors.neutral[0],
-      textarea: Colors.neutral[85],
+      tr: p.sunk,
+      div: p.bg,
+      p: p.text2,
+      textarea: p.sunk,
     },
   },
   modal: {
-    color: Colors.neutral[0],
-    backgroundColor: Colors.neutral[85],
-    border: {
-      top: Colors.neutral[75],
-      bottom: Colors.neutral[75],
-      contrast: Colors.neutral[75],
-    },
-    overlay: Colors.transparency[10],
-    shadow: Colors.transparency[20],
-    contentColor: Colors.neutral[30],
+    color: p.text,
+    backgroundColor: p.raised,
+    border: { top: p.line, bottom: p.line, contrast: p.line },
+    overlay: p.overlay,
+    shadow: p.shadow,
+    contentColor: p.muted,
   },
-  confirmModal: {
-    backgroundColor: Colors.neutral[80],
-  },
+  confirmModal: { backgroundColor: p.raised },
   table: {
-    actionBar: {
-      backgroundColor: Colors.neutral[90],
-    },
+    actionBar: { backgroundColor: p.bg },
     th: {
-      backgroundColor: {
-        normal: Colors.neutral[90],
-      },
+      backgroundColor: { normal: p.bg },
       color: {
-        sortable: Colors.neutral[30],
-        normal: Colors.neutral[60],
-        hover: Colors.brand[50],
-        active: Colors.brand[50],
+        sortable: p.muted,
+        normal: p.muted,
+        hover: p.text,
+        active: p.text,
       },
-      previewColor: {
-        normal: Colors.brand[50],
-      },
+      previewColor: { normal: p.faint },
     },
     td: {
-      borderTop: Colors.neutral[80],
-      color: {
-        normal: Colors.neutral[0],
-      },
+      borderTop: p.line2,
+      color: { normal: p.text },
     },
     tr: {
-      backgroundColor: {
-        normal: Colors.neutral[90],
-        hover: Colors.neutral[85],
-      },
+      backgroundColor: { normal: p.bg, hover: p.hover },
     },
     link: {
-      color: {
-        normal: Colors.neutral[0],
-        hover: Colors.neutral[0],
-        active: Colors.neutral[0],
-      },
+      color: { normal: p.text, hover: p.link, active: p.text },
     },
     colored: {
-      color: {
-        attention: Colors.red[50],
-        warning: Colors.yellow[20],
-      },
+      color: { attention: p.danger, warning: p.warn },
     },
     expander: {
-      normal: Colors.brand[30],
-      hover: Colors.brand[40],
-      active: Colors.brand[50],
-      disabled: Colors.neutral[10],
+      normal: p.faint,
+      hover: p.muted,
+      active: p.text,
+      disabled: p.line,
     },
     pagination: {
-      button: {
-        background: Colors.neutral[90],
-        border: Colors.neutral[80],
-      },
-      info: Colors.neutral[0],
+      button: { background: p.primary, border: p.line },
+      info: p.text,
     },
     filter: {
       multiSelect: {
-        value: {
-          color: Colors.neutral[10],
-        },
-        closeIcon: {},
+        value: { color: p.text },
         filterIcon: {
-          fill: {
-            normal: Colors.neutral[50],
-            hover: Colors.neutral[0],
-            active: Colors.brand[30],
-          },
+          fill: { normal: p.faint, active: p.text, hover: p.text },
         },
       },
     },
     resizer: {
-      background: {
-        normal: Colors.neutral[50],
-        hover: Colors.neutral[0],
-        active: Colors.brand[30],
-      },
+      background: { normal: p.lineStrong, active: p.text, hover: p.text },
     },
   },
   primaryTab: {
-    height: '41px',
+    height: '38px',
     color: {
-      normal: Colors.neutral[50],
-      hover: Colors.neutral[0],
-      active: Colors.brand[30],
-      disabled: Colors.neutral[75],
+      normal: p.muted,
+      hover: p.text,
+      active: p.text,
+      disabled: p.disabled,
     },
-    borderColor: {
-      active: Colors.brand[50],
-      nav: Colors.neutral[80],
-    },
+    borderColor: { active: p.text, nav: p.line },
   },
   secondaryTab: {
-    backgroundColor: {
-      normal: Colors.neutral[90],
-      hover: Colors.neutral[85],
-      active: Colors.neutral[80],
-    },
-    color: {
-      normal: Colors.neutral[50],
-      hover: Colors.neutral[0],
-      active: Colors.neutral[0],
-    },
-  },
-  switch: {
-    unchecked: Colors.brand[30],
-    hover: Colors.neutral[40],
-    checked: Colors.brand[70],
-    circle: Colors.neutral[0],
-    disabled: Colors.brand[10],
-    checkedIcon: {
-      backgroundColor: Colors.neutral[10],
-    },
+    backgroundColor: { normal: p.bg, hover: p.press, active: p.chip },
+    color: { normal: p.muted, hover: p.text, active: p.text },
   },
   select: {
-    backgroundColor: {
-      normal: Colors.neutral[85],
-      hover: Colors.neutral[80],
-      active: Colors.neutral[70],
-    },
+    backgroundColor: { normal: p.bg, hover: p.hover, active: p.press },
     color: {
-      normal: Colors.neutral[20],
-      hover: Colors.neutral[0],
-      active: Colors.neutral[0],
-      disabled: Colors.neutral[60],
+      normal: p.text,
+      hover: p.text,
+      active: p.text,
+      disabled: p.disabled,
     },
     borderColor: {
-      normal: Colors.neutral[70],
-      hover: Colors.neutral[50],
-      active: Colors.neutral[70],
-      disabled: Colors.neutral[70],
+      normal: p.line,
+      hover: p.lineStrong,
+      active: p.focus,
+      disabled: p.line2,
     },
     optionList: {
-      borderColor: Colors.neutral[70],
-      scrollbar: {
-        backgroundColor: Colors.neutral[30],
-      },
+      borderColor: p.line,
+      scrollbar: { backgroundColor: p.lineStrong },
     },
     multiSelectOption: {
-      checkbox: {
-        backgroundColor: Colors.neutral[90],
-        borderColor: Colors.neutral[50],
-      },
+      checkbox: { backgroundColor: p.bg, borderColor: p.lineStrong },
     },
-    label: Colors.neutral[50],
+    label: p.muted,
   },
   input: {
     borderColor: {
-      normal: Colors.neutral[70],
-      hover: Colors.neutral[50],
-      focus: Colors.neutral[0],
-      disabled: Colors.neutral[80],
+      normal: p.line,
+      hover: p.lineStrong,
+      focus: p.focus,
+      disabled: p.line2,
     },
     color: {
-      normal: Colors.neutral[0],
-      placeholder: {
-        normal: Colors.neutral[60],
-        readOnly: Colors.neutral[0],
-      },
-      disabled: Colors.neutral[80],
-      readOnly: Colors.neutral[0],
+      normal: p.text,
+      placeholder: { normal: p.faint, readOnly: p.faint },
+      disabled: p.disabled,
+      readOnly: p.text,
     },
-    backgroundColor: {
-      normal: Colors.neutral[90],
-      readOnly: Colors.neutral[80],
-      disabled: Colors.neutral[90],
-    },
-    error: Colors.red[50],
-    icon: {
-      color: Colors.neutral[30],
-      hover: Colors.neutral[0],
-    },
-    label: {
-      color: Colors.neutral[30],
-    },
+    backgroundColor: { normal: p.bg, readOnly: p.sunk, disabled: p.sunk },
+    error: p.danger,
+    icon: { color: p.faint, hover: p.text },
+    label: { color: p.text2 },
   },
   metrics: {
-    backgroundColor: Colors.neutral[95],
-    sectionTitle: Colors.neutral[0],
+    backgroundColor: p.bg,
+    sectionTitle: p.text,
     indicator: {
-      titleColor: Colors.neutral[0],
-      warningTextColor: Colors.red[50],
-      lightTextColor: Colors.neutral[60],
+      titleColor: p.muted,
+      warningTextColor: p.danger,
+      lightTextColor: p.faint,
     },
-    wrapper: Colors.neutral[0],
-    filters: {
-      color: {
-        icon: Colors.neutral[0],
-        normal: Colors.neutral[50],
-      },
-    },
+    wrapper: p.bg,
+    filters: { color: { icon: p.text, normal: p.muted } },
   },
   scrollbar: {
-    trackColor: {
-      normal: Colors.neutral[90],
-      active: Colors.neutral[85],
-    },
-    thumbColor: {
-      normal: Colors.neutral[75],
-      active: Colors.neutral[50],
-    },
+    trackColor: { normal: p.bg, active: p.sunk },
+    thumbColor: { normal: p.lineStrong, active: p.faint },
   },
-  consumerTopicContent: {
-    td: {
-      backgroundColor: Colors.neutral[95],
-    },
-  },
+  consumerTopicContent: { td: { backgroundColor: p.side } },
   topicMetaData: {
-    backgroundColor: Colors.neutral[90],
-    color: {
-      label: Colors.neutral[50],
-      value: Colors.neutral[0],
-      meta: Colors.neutral[60],
-    },
-    liderReplica: {
-      color: Colors.green[60],
-    },
-    outOfSync: {
-      color: Colors.red[50],
-    },
+    backgroundColor: p.bg,
+    color: { label: p.muted, value: p.text, meta: p.faint },
+    liderReplica: { color: p.ok },
+    outOfSync: { color: p.danger },
   },
   viewer: {
-    wrapper: {
-      backgroundColor: Colors.neutral[85],
-      color: Colors.neutral[0],
-    },
+    wrapper: { backgroundColor: p.bg, color: p.text },
   },
-  activeFilter: {
-    color: Colors.neutral[0],
-    backgroundColor: Colors.neutral[80],
+  activeFilter: { color: p.text2, backgroundColor: p.chip },
+  savedFilter: { filterName: p.text, color: p.faint },
+  editFilter: { textColor: p.muted, deleteIconColor: p.muted },
+  json: {
+    key: p.jsonKey,
+    string: p.jsonString,
+    number: p.jsonNumber,
+    punctuation: p.jsonPunct,
   },
-  savedFilter: {
-    filterName: Colors.neutral[0],
-    color: Colors.neutral[70],
-  },
-  editFilter: {
-    textColor: Colors.brand[30],
-    deleteIconColor: Colors.brand[30],
-  },
-  heading: {
-    ...baseTheme.heading,
-    h4: Colors.neutral[0],
-    base: {
-      ...baseTheme.heading.base,
-      color: Colors.neutral[0],
-    },
-  },
-  code: {
-    ...baseTheme.code,
-    backgroundColor: Colors.neutral[95],
-  },
-  layout: {
-    ...baseTheme.layout,
-    stuffColor: Colors.neutral[75],
-    stuffBorderColor: Colors.neutral[75],
-    socialLink: Colors.neutral[30],
-  },
-  icons: {
-    ...baseTheme.icons,
-    editIcon: {
-      normal: Colors.neutral[50],
-      hover: Colors.neutral[30],
-      active: Colors.neutral[40],
-      border: Colors.neutral[70],
-    },
-    closeIcon: {
-      normal: Colors.neutral[50],
-      hover: Colors.neutral[30],
-      active: Colors.neutral[40],
-      border: Colors.neutral[70],
-    },
-    cancelIcon: Colors.neutral[0],
-    autoIcon: Colors.neutral[0],
-    fileIcon: Colors.neutral[0],
-    clockIcon: Colors.neutral[0],
-    arrowDownIcon: Colors.neutral[0],
-    moonIcon: Colors.neutral[0],
-    sunIcon: Colors.neutral[0],
-    infoIcon: Colors.neutral[70],
-    savedIcon: Colors.brand[30],
-    github: {
-      ...baseTheme.icons.github,
-      hover: Colors.neutral[70],
-      active: Colors.neutral[85],
-    },
-    discord: {
-      ...baseTheme.icons.discord,
-      normal: Colors.neutral[30],
-    },
-    producthunt: {
-      ...baseTheme.icons.producthunt,
-      normal: Colors.neutral[5],
-    },
-    menuIcon: Colors.brand[0],
-    ftsIcon: {
-      normal: Colors.neutral[50],
-      active: Colors.brand[10],
-    },
-  },
-  textArea: {
-    ...baseTheme.textArea,
-    borderColor: {
-      ...baseTheme.textArea.borderColor,
-      normal: Colors.neutral[70],
-      hover: Colors.neutral[30],
-      focus: Colors.neutral[0],
-    },
-  },
-  clusterConfigForm: {
-    ...baseTheme.clusterConfigForm,
-    groupField: {
-      backgroundColor: Colors.neutral[85],
-    },
-    fileInput: {
-      color: Colors.neutral[0],
-    },
+  selection: {
+    backgroundColor: p.selection,
+    borderColor: p.selectionLine,
   },
   acl: {
-    table: {
-      deleteIcon: Colors.neutral[50],
-    },
+    table: { deleteIcon: p.muted },
     create: {
       radioButtons: {
         green: {
-          normal: {
-            background: Colors.neutral[90],
-            text: Colors.neutral[50],
-            border: Colors.neutral[80],
-          },
-          active: {
-            background: Colors.green[50],
-            text: Colors.neutral[0],
-            border: Colors.green[50],
-          },
-          hover: {
-            background: Colors.green[50],
-            text: Colors.neutral[0],
-            border: Colors.green[50],
-          },
+          normal: { background: p.bg, text: p.muted, border: p.line },
+          active: { background: p.ok, text: p.bg, border: p.ok },
+          hover: { background: p.okBg, text: p.ok, border: p.ok },
         },
         gray: {
-          normal: {
-            background: Colors.neutral[90],
-            text: Colors.neutral[50],
-            border: Colors.neutral[80],
-          },
-          active: {
-            background: Colors.neutral[80],
-            text: Colors.neutral[0],
-            border: Colors.neutral[80],
-          },
-          hover: {
-            background: Colors.neutral[85],
-            text: Colors.neutral[0],
-            border: Colors.neutral[85],
-          },
+          normal: { background: p.bg, text: p.muted, border: p.line },
+          active: { background: p.chip, text: p.text, border: p.lineStrong },
+          hover: { background: p.press, text: p.text, border: p.lineStrong },
         },
         red: {
-          normal: {
-            background: Colors.neutral[90],
-            text: Colors.neutral[50],
-            border: Colors.neutral[80],
-          },
-          active: {
-            background: Colors.red[50],
-            text: Colors.neutral[0],
-            border: Colors.red[50],
-          },
-          hover: {
-            background: Colors.red[50],
-            text: Colors.neutral[0],
-            border: Colors.red[50],
-          },
+          normal: { background: p.bg, text: p.muted, border: p.line },
+          active: { background: p.danger, text: p.bg, border: p.danger },
+          hover: { background: p.dangerBg, text: p.danger, border: p.danger },
         },
       },
     },
   },
   clusterColorPicker: {
-    backgroundColor: Colors.clusterColorPicker,
-    outline: Colors.brand[80],
-    transparentCircle: {
-      border: Colors.brand[60],
-      cross: Colors.brand[30],
-    },
+    backgroundColor: clusterColors,
+    outline: p.text,
+    transparentCircle: { border: p.lineStrong, cross: p.faint },
   },
   lag: {
-    down: Colors.green[70],
-    up: Colors.orange[20],
-    same: Colors.neutral[0],
-    none: Colors.neutral[0],
+    down: p.ok,
+    up: p.orange,
+    same: p.text,
+    none: p.text,
   },
-};
+});
+
+export const theme = buildTheme(lightPalette);
+
+export type ThemeType = typeof theme;
+
+export type ClusterColorKey =
+  keyof ThemeType['clusterColorPicker']['backgroundColor'];
+
+export const darkTheme: ThemeType = buildTheme(darkPalette);

@@ -4,6 +4,7 @@ import { screen, waitFor } from '@testing-library/dom';
 import { clusterBrokerPath, clusterBrokersPath } from 'lib/paths';
 import BrokersList from 'components/Brokers/BrokersList/BrokersList';
 import userEvent from '@testing-library/user-event';
+import { theme } from 'theme/theme';
 import { useBrokers } from 'lib/hooks/api/brokers';
 import { useClusters, useClusterStats } from 'lib/hooks/api/clusters';
 import { brokersPayload } from 'lib/fixtures/brokers';
@@ -104,7 +105,9 @@ describe('BrokersList Component', () => {
         );
         onlineWidgets.forEach((widget) => {
           expect(widget).toBeInTheDocument();
-          expect(widget).toHaveStyle({ color: '#E51A1A' });
+          expect(widget).toHaveStyle({
+            color: theme.metrics.indicator.warningTextColor,
+          });
         });
       });
       it('shows right count when offlinePartitionCount > 0', async () => {
