@@ -8,7 +8,7 @@ const ColumnResizerStyled = styled.div`
   right: 0;
   height: 100%;
   width: 5px;
-  background: white;
+  background: ${({ theme }) => theme.table.resizer.background.normal};
   cursor: col-resize;
   user-select: none;
   touch-action: none;

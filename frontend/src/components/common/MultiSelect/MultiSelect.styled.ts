@@ -6,8 +6,18 @@ const MultiSelect = styled(ReactMultiSelect)<{
   height?: string;
 }>`
   min-width: ${({ minWidth }) => minWidth || '200px;'};
-  height: ${({ height }) => height ?? '32px'};
-  font-size: 14px;
+  --rmsc-h: ${({ theme, height }) => height ?? theme.controlHeight.M};
+  height: ${({ theme, height }) => height ?? theme.controlHeight.M};
+  font-size: 13px;
+
+  .dropdown-heading {
+    padding: 0 10px;
+  }
+  .dropdown-content .panel-content {
+    border: 1px solid ${({ theme }) => theme.select.optionList.borderColor};
+    border-radius: ${({ theme }) => theme.radius.card};
+    box-shadow: 0 8px 24px ${({ theme }) => theme.dropdown.shadow};
+  }
   .search input {
     color: ${({ theme }) => theme.input.color.normal};
     background-color: ${(props) =>
@@ -140,8 +150,8 @@ const MultiSelect = styled(ReactMultiSelect)<{
     }
 
     &.disabled:before {
-      background: #eee;
-      color: #aaa;
+      background: ${({ theme }) => theme.input.backgroundColor.disabled};
+      color: ${({ theme }) => theme.input.color.disabled};
     }
   }
 

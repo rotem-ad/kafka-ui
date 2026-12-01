@@ -37,7 +37,7 @@ const InputCellViewMode: FC<InputCellViewModeProps> = ({
         {displayValue}
       </S.Value>
       <ActionButton
-        buttonType="primary"
+        buttonType="secondary"
         buttonSize="S"
         aria-label="editAction"
         onClick={onEdit}

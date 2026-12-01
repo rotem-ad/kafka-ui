@@ -1,7 +1,7 @@
 import styled from 'styled-components';
 
 export const StyledForm = styled.form`
-  padding: 16px;
+  padding: 16px ${({ theme }) => theme.layout.gutter};
   max-width: 800px;
   display: flex;
   gap: 16px;
@@ -21,7 +21,7 @@ export const FlexFieldset = styled.fieldset`
   &:disabled {
     ul {
       opacity: 0.5;
-      background-color: #f5f5f5;
+      background-color: ${({ theme }) => theme.input.backgroundColor.disabled};
       pointer-events: none;
     }
   }

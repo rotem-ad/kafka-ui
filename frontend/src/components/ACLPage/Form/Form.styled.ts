@@ -11,7 +11,8 @@ export const Wrapper = styled.div<{ $open?: boolean }>(
   bottom: 0;
   width: 37vw;
   right: calc(${$open ? '0px' : theme.layout.rightSidebarWidth} * -1);
-  box-shadow: -1px 0px 10px 0px rgba(0, 0, 0, 0.2);
+  border-left: 1px solid ${theme.layout.stuffBorderColor};
+  box-shadow: -8px 0 24px ${theme.modal.shadow};
   transition: right 0.3s linear;
   z-index: 200;
   display: flex;

@@ -135,6 +135,19 @@ export default createGlobalStyle(
       border: none;
     }
 
+    /* react-multi-select-component reads its colors from these variables */
+    .rmsc.rmsc {
+      --rmsc-main: ${theme.input.borderColor.focus};
+      --rmsc-hover: ${theme.dropdown.item.backgroundColor.hover};
+      --rmsc-selected: ${theme.select.backgroundColor.active};
+      --rmsc-border: ${theme.select.borderColor.normal};
+      --rmsc-gray: ${theme.input.color.placeholder.normal};
+      --rmsc-bg: ${theme.select.backgroundColor.normal};
+      --rmsc-radius: ${theme.radius.control};
+      color: ${theme.select.color.normal};
+      font-size: 13px;
+    }
+
     @keyframes fadein {
       from {
         opacity: 0;

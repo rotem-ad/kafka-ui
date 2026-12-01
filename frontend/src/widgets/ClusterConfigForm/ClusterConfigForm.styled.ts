@@ -7,9 +7,9 @@ export const GroupFieldWrapper = styled.div`
   gap: 8px;
   background-color: ${({ theme }) =>
     theme.clusterConfigForm.groupField.backgroundColor};
-  padding: 8px;
-  border-radius: 4px;
-  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 15%);
+  padding: 12px;
+  border: 1px solid ${({ theme }) => theme.layout.stuffBorderColor};
+  border-radius: ${({ theme }) => theme.radius.card};
 
   hr {
     margin: 10px 0 5px;

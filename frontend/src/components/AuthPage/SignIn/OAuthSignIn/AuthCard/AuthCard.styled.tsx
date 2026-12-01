@@ -9,7 +9,6 @@ export const AuthCardStyled = styled.div(
     gap: 16px;
     padding: 16px;
     width: 400px;
-    border: 1px solid black;
     border: 1px solid ${theme.auth_page.signIn.authCard.borderColor};
     border-radius: ${theme.auth_page.signIn.authCard.borderRadius};
     background-color: ${theme.auth_page.signIn.authCard.backgroundColor};

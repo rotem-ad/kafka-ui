@@ -3,29 +3,29 @@ import React, { PropsWithChildren } from 'react';
 import styled from 'styled-components';
 
 export const Wrapper = styled.div`
-  width: 100%;
-  background-color: ${({ theme }) => theme.layout.stuffColor};
-  padding: 16px;
+  width: auto;
+  margin: 4px ${({ theme }) => theme.layout.gutter} 16px;
+  border: 1px solid ${({ theme }) => theme.layout.stuffBorderColor};
+  border-radius: ${({ theme }) => theme.radius.card};
+  overflow: hidden;
   display: flex;
   justify-content: center;
   align-items: stretch;
-  gap: 2px;
   max-height: 700px;
 
   & > * {
     background-color: ${({ theme }) => theme.default.backgroundColor};
-    padding: 24px;
-    overflow-y: scroll;
+    padding: 16px;
+    overflow-y: auto;
   }
 
   & > div:first-child {
-    border-radius: 8px 0 0 8px;
     flex-grow: 2;
   }
 
   & > div:last-child {
-    border-radius: 0 8px 8px 0;
     flex-grow: 1;
+    border-left: 1px solid ${({ theme }) => theme.layout.stuffBorderColor};
 
     & > div {
       display: flex;

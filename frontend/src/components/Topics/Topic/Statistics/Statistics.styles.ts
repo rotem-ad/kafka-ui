@@ -2,8 +2,10 @@ import { List } from 'components/common/PropertiesList/PropertiesList.styled';
 import styled from 'styled-components';
 
 export const ProgressContainer = styled.div`
-  padding: 1.5rem 1rem;
-  background: ${({ theme }) => theme.code.backgroundColor};
+  margin: 16px ${({ theme }) => theme.layout.gutter};
+  padding: 24px 16px;
+  border: 1px dashed ${({ theme }) => theme.layout.stuffBorderColor};
+  border-radius: ${({ theme }) => theme.radius.card};
   justify-content: center;
   align-items: center;
   display: flex;
