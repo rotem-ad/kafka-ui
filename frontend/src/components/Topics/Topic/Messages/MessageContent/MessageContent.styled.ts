@@ -34,12 +34,16 @@ const monoText = css`
   font-size: 12.5px;
 `;
 
-export const DataCell = styled.td<{ $mono?: boolean; $muted?: boolean }>`
+export const DataCell = styled.td<{
+  $mono?: boolean;
+  $muted?: boolean;
+  $narrow?: boolean;
+}>`
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  max-width: 350px;
-  min-width: 350px;
+  max-width: ${({ $narrow }) => ($narrow ? '240px' : '350px')};
+  min-width: ${({ $narrow }) => ($narrow ? '120px' : '350px')};
   ${({ $mono }) => $mono && monoText}
   ${({ $muted, theme }) =>
     $muted &&
@@ -68,6 +72,9 @@ export const Partition = styled.span`
 
 export const ClickableRow = styled.tr<{ $open?: boolean }>`
   cursor: pointer;
+  & > td {
+    white-space: nowrap;
+  }
   ${({ $open, theme }) =>
     $open &&
     css`

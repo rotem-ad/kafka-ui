@@ -133,7 +133,7 @@ const Message: React.FC<Props> = ({ message, keyFilters, contentFilters }) => {
             <div>{messageTimestamp}</div>
           )}
         </td>
-        <S.DataCell title={key} $mono>
+        <S.DataCell title={key} $mono $narrow>
           <Ellipsis text={renderFilteredJson(key, keyFilters)}>
             {keySerde === 'Fallback' && (
               <Tooltip

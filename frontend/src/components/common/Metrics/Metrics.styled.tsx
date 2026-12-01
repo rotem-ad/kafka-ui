@@ -46,7 +46,7 @@ export const IndicatorTitle = styled.div`
 
 export const IndicatorsWrapper = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(108px, 1fr));
   width: 100%;
   border: 1px solid ${({ theme }) => theme.layout.stuffBorderColor};
   border-radius: ${({ theme }) => theme.radius.card};
