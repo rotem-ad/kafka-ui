@@ -2,7 +2,7 @@ import styled, { css } from 'styled-components';
 import BaseSQLEditor from 'components/common/SQLEditor/SQLEditor';
 
 export const QueryWrapper = styled.div`
-  padding: 16px;
+  padding: 16px ${({ theme }) => theme.layout.gutter};
 `;
 
 export const KSQLInputsWrapper = styled.div`
@@ -48,19 +48,28 @@ export const SQLEditor = styled(BaseSQLEditor)(
       ${readOnly && `background: ${theme.default.transparentColor} `}
     }
 
+    &.ace_editor {
+      font-family: ${theme.fonts.mono};
+      border: 1px solid ${theme.layout.stuffBorderColor};
+      border-radius: ${theme.radius.card};
+      background-color: ${theme.default.backgroundColor};
+    }
     .ace_content {
       background-color: ${theme.default.backgroundColor};
       color: ${theme.default.color.normal};
     }
-    .ace_line {
-      background-color: ${theme.ksqlDb.query.editor.activeLine.backgroundColor};
-    }
+    .ace_gutter,
+    .ace_gutter-layer,
     .ace_gutter-cell {
-      background-color: ${theme.ksqlDb.query.editor.cell.backgroundColor};
+      background-color: ${theme.default.backgroundColor};
+      color: ${theme.metrics.indicator.lightTextColor};
     }
-    .ace_gutter-layer {
-      background-color: ${theme.ksqlDb.query.editor.layer.backgroundColor};
-      color: ${theme.default.color.normal};
+    .ace_gutter {
+      border-right: 1px solid ${theme.layout.stuffBorderColor};
+    }
+    .ace_marker-layer .ace_active-line,
+    .ace_gutter-active-line {
+      background-color: ${theme.ksqlDb.query.editor.activeLine.backgroundColor};
     }
     .ace_cursor {
       color: ${theme.ksqlDb.query.editor.cursor};
