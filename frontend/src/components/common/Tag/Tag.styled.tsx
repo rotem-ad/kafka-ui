@@ -7,15 +7,16 @@ interface Props {
 
 export const Tag = styled.span.attrs({ role: 'widget' })<Props>`
   border: none;
-  border-radius: 16px;
+  border-radius: 5px;
   height: 20px;
   line-height: 20px;
   background-color: ${({ theme, color }) => theme.tag.backgroundColor[color]};
-  color: ${({ theme }) => theme.tag.color};
-  font-size: 12px;
+  color: ${({ theme, color }) => theme.tag.text[color]};
+  font-size: 11.5px;
+  font-weight: 500;
   display: inline-block;
-  padding-left: 0.75em;
-  padding-right: 0.75em;
+  padding-left: 7px;
+  padding-right: 7px;
   text-align: center;
   width: max-content;
   margin: 2px 0;
@@ -24,15 +25,16 @@ export const Tag = styled.span.attrs({ role: 'widget' })<Props>`
 
 export const MultiLineTag = styled.div.attrs({ role: 'widget' })<Props>`
   border: none;
-  border-radius: 16px;
+  border-radius: 5px;
   height: fit-content;
   line-height: 20px;
   background-color: ${({ theme, color }) => theme.tag.backgroundColor[color]};
-  color: ${({ theme }) => theme.tag.color};
-  font-size: 12px;
+  color: ${({ theme, color }) => theme.tag.text[color]};
+  font-size: 11.5px;
+  font-weight: 500;
   display: inline-block;
-  padding-left: 0.75em;
-  padding-right: 0.75em;
+  padding-left: 7px;
+  padding-right: 7px;
   text-align: center;
   width: fit-content;
   margin: 2px 0;
@@ -41,7 +43,7 @@ export const MultiLineTag = styled.div.attrs({ role: 'widget' })<Props>`
 
 export const MultiLineChipTag = styled.div`
   border: none;
-  border-radius: 16px;
+  border-radius: 5px;
   height: fit-content;
   line-height: 20px;
   background-color: ${({ theme }) => theme.chips.backgroundColor.normal};
@@ -51,10 +53,11 @@ export const MultiLineChipTag = styled.div`
     background-color: ${({ theme }) => theme.chips.backgroundColor.hover};
     color: ${({ theme }) => theme.chips.color.hover};
   }
-  font-size: 12px;
+  font-size: 11.5px;
+  font-weight: 500;
   display: inline-block;
-  padding-left: 0.75em;
-  padding-right: 0.75em;
+  padding-left: 7px;
+  padding-right: 7px;
   text-align: center;
   width: fit-content;
   margin: 2px 0;

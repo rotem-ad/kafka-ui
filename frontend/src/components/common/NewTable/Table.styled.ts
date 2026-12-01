@@ -5,16 +5,17 @@ export const ExpaderButton = styled.svg<{
   getIsExpanded: boolean;
 }>(
   ({ theme: { table }, $disabled, getIsExpanded }) => css`
+    display: block;
     & > path {
-      fill: ${table.expander[
+      stroke: ${table.expander[
         ($disabled && 'disabled') || (getIsExpanded && 'active') || 'normal'
       ]};
     }
     &:hover > path {
-      fill: ${table.expander[$disabled ? 'disabled' : 'hover']};
+      stroke: ${table.expander[$disabled ? 'disabled' : 'hover']};
     }
     &:active > path {
-      fill: ${table.expander[$disabled ? 'disabled' : 'active']};
+      stroke: ${table.expander[$disabled ? 'disabled' : 'active']};
     }
   `
 );
@@ -32,7 +33,7 @@ const sortableMixin = (normalColor: string, hoverColor: string) => `
 
   &::before,
   &::after {
-    border: 4px solid transparent;
+    border: 3px solid transparent;
     content: '';
     display: block;
     height: 0;
@@ -42,7 +43,7 @@ const sortableMixin = (normalColor: string, hoverColor: string) => `
   }
   &::before {
     border-bottom-color: ${normalColor};
-    margin-top: -9px;
+    margin-top: -7px;
   }
   &::after {
     border-top-color: ${normalColor};
@@ -59,13 +60,13 @@ const ASCMixin = (color: string) => `
     border-bottom-color: ${color};
   }
   &:after {
-    border-top-color: rgba(0, 0, 0, 0.1);
+    border-top-color: transparent;
   }
 `;
 const DESCMixin = (color: string) => `
   color: ${color};
   &:before {
-    border-bottom-color: rgba(0, 0, 0, 0.1);
+    border-bottom-color: transparent;
   }
   &:after {
     border-top-color: ${color};
@@ -109,19 +110,21 @@ export const Th = styled.th<ThProps>(
   ({
     theme: {
       table: { th },
+      layout,
     },
     sortable,
     sortOrder,
     expander,
   }) => `
-  padding: 8px 0 8px 24px;
-  border-bottom-width: 1px;
+  height: 32px;
+  padding: 0 12px;
+  border-top: 1px solid ${th.borderColor};
+  border-bottom: 1px solid ${th.borderColor};
   vertical-align: middle;
   text-align: left;
-  font-family: Inter, sans-serif;
   font-size: 12px;
   font-style: normal;
-  font-weight: 400;
+  font-weight: 500;
   line-height: 16px;
   letter-spacing: 0em;
   text-align: left;
@@ -139,6 +142,10 @@ export const Th = styled.th<ThProps>(
     ${sortable && sortOrder === 'desc' && DESCMixin(th.color.active)}
   }
 
+  &:first-child {
+    padding-left: ${layout.gutter};
+  }
+
   &:hover > ${ColumnResizer} {
     opacity: 1;
   }
@@ -153,14 +160,16 @@ interface RowProps {
 export const Row = styled.tr<RowProps>(
   ({ theme: { table }, expanded, clickable }) => css`
     cursor: ${clickable ? 'pointer' : 'default'};
-    background-color: ${table.tr.backgroundColor[
-      expanded ? 'hover' : 'normal'
-    ]};
+    background-color: ${expanded
+      ? table.tr.backgroundColor.expanded
+      : table.tr.backgroundColor.normal};
     & .show-on-hover {
       visibility: hidden;
     }
     &:hover {
-      background-color: ${table.tr.backgroundColor.hover};
+      background-color: ${expanded
+        ? table.tr.backgroundColor.expanded
+        : table.tr.backgroundColor.hover};
 
       & .show-on-hover {
         visibility: visible;
@@ -171,9 +180,10 @@ export const Row = styled.tr<RowProps>(
 
 export const ExpandedRowInfo = styled.div`
   background-color: ${({ theme }) => theme.table.tr.backgroundColor.normal};
-  padding: 24px;
-  border-radius: 8px;
-  margin: 0 8px 8px 0;
+  border: 1px solid ${({ theme }) => theme.selection.borderColor};
+  padding: 16px;
+  border-radius: ${({ theme }) => theme.radius.card};
+  margin: 4px 0 12px;
 `;
 
 export const Nowrap = styled.div`
@@ -181,26 +191,33 @@ export const Nowrap = styled.div`
 `;
 
 export const TableActionsBar = styled.div`
-  padding: 8px;
+  padding: 0 ${({ theme }) => theme.layout.gutter};
   background-color: ${({ theme }) => theme.table.actionBar.backgroundColor};
-  margin: 16px 0;
+  margin: 0 0 12px;
   display: flex;
   gap: 8px;
 `;
 
 export const Table = styled.table(
-  ({ theme: { table } }) => `
+  ({ theme: { table, layout } }) => `
   width: 100%;
+  font-variant-numeric: tabular-nums;
 
   td {
-    border-top: 1px ${table.td.borderTop} solid;
-    font-size: 14px;
+    border-bottom: 1px ${table.td.borderTop} solid;
+    font-size: 13px;
     font-weight: 400;
-    padding: 8px 8px 8px 24px;
+    line-height: 20px;
+    height: 36px;
+    padding: 6px 12px;
     color: ${table.td.color.normal};
     vertical-align: middle;
     word-wrap: break-word;
     white-space: pre;
+
+    &:first-child {
+      padding-left: ${layout.gutter};
+    }
 
     & a {
       color: ${table.td.color.normal};
@@ -227,15 +244,16 @@ export const Table = styled.table(
 );
 
 export const EmptyTableMessageCell = styled.td`
-  padding: 16px;
+  padding: 32px 16px;
   text-align: center;
+  color: ${({ theme }) => theme.table.th.color.normal};
 `;
 
 export const Pagination = styled.div`
   display: flex;
   justify-content: space-between;
-  padding: 16px;
-  line-height: 32px;
+  padding: 12px ${({ theme }) => theme.layout.gutter};
+  line-height: 30px;
 `;
 
 export const Pages = styled.div`
@@ -258,7 +276,7 @@ export const PageInfo = styled.div`
   display: flex;
   justify-content: right;
   gap: 8px;
-  font-size: 14px;
+  font-size: 13px;
   flex-wrap: nowrap;
   white-space: nowrap;
   margin-left: 16px;

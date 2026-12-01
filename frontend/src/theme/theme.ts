@@ -330,6 +330,15 @@ const buildTheme = (p: Palette) => ({
       secondary: p.chipHover,
     },
     color: p.chipText,
+    text: {
+      green: p.ok,
+      gray: p.chipText,
+      yellow: p.warn,
+      white: p.chipText,
+      red: p.danger,
+      blue: p.link,
+      secondary: p.chipText,
+    },
   },
   switch: {
     unchecked: p.switchOff,
@@ -556,8 +565,9 @@ const buildTheme = (p: Palette) => ({
     actionBar: { backgroundColor: p.bg },
     th: {
       backgroundColor: { normal: p.bg },
+      borderColor: p.line,
       color: {
-        sortable: p.muted,
+        sortable: p.faint,
         normal: p.muted,
         hover: p.text,
         active: p.text,
@@ -569,7 +579,11 @@ const buildTheme = (p: Palette) => ({
       color: { normal: p.text },
     },
     tr: {
-      backgroundColor: { normal: p.bg, hover: p.hover },
+      backgroundColor: {
+        normal: p.bg,
+        hover: p.hover,
+        expanded: p.selection,
+      },
     },
     link: {
       color: { normal: p.text, hover: p.link, active: p.text },

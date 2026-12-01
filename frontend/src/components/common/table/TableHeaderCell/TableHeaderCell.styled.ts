@@ -16,7 +16,7 @@ const orderableMixin = css(
 
     &::before,
     &::after {
-      border: 4px solid transparent;
+      border: 3px solid transparent;
       content: '';
       display: block;
       height: 0;
@@ -26,12 +26,12 @@ const orderableMixin = css(
     }
 
     &::before {
-      border-bottom-color: ${table.th.color.normal};
-      margin-top: -9px;
+      border-bottom-color: ${table.th.color.sortable};
+      margin-top: -7px;
     }
 
     &::after {
-      border-top-color: ${table.th.color.normal};
+      border-top-color: ${table.th.color.sortable};
       margin-top: 1px;
     }
 
@@ -69,10 +69,9 @@ const DESCMixin = css(
 
 export const Title = styled.span<TitleProps>(
   ({ isOrderable, isOrdered, sortOrder, theme: { table } }) => css`
-    font-family: Inter, sans-serif;
     font-size: 12px;
     font-style: normal;
-    font-weight: 400;
+    font-weight: 500;
     line-height: 16px;
     letter-spacing: 0;
     text-align: left;
@@ -93,21 +92,28 @@ export const Title = styled.span<TitleProps>(
 
 export const Preview = styled.span`
   margin-left: 8px;
-  font-family: Inter, sans-serif;
   font-style: normal;
-  font-weight: 400;
+  font-weight: 500;
   line-height: 16px;
   letter-spacing: 0;
   text-align: left;
   background: ${({ theme }) => theme.table.th.backgroundColor.normal};
-  font-size: 14px;
+  font-size: 12px;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
   color: ${({ theme }) => theme.table.th.previewColor.normal};
   cursor: pointer;
 `;
 
 export const TableHeaderCell = styled.th`
-  padding: 4px 0 4px 24px;
-  border-bottom-width: 1px;
+  height: 32px;
+  padding: 0 12px;
+  border-top: 1px solid ${({ theme }) => theme.table.th.borderColor};
+  border-bottom: 1px solid ${({ theme }) => theme.table.th.borderColor};
   vertical-align: middle;
   text-align: left;
+
+  &:first-child {
+    padding-left: ${({ theme }) => theme.layout.gutter};
+  }
 `;

@@ -7,17 +7,24 @@ interface Props {
 export const Table = styled.table<Props>`
   width: ${(props) => (props.isFullwidth ? '100%' : 'auto')};
 
+  font-variant-numeric: tabular-nums;
+
   & td {
-    border-top: 1px ${({ theme }) => theme.table.td.borderTop} solid;
-    font-size: 14px;
+    border-bottom: 1px ${({ theme }) => theme.table.td.borderTop} solid;
+    font-size: 13px;
     font-weight: 400;
-    padding: 8px 8px 8px 24px;
+    line-height: 20px;
+    height: 36px;
+    padding: 6px 12px;
     color: ${({ theme }) => theme.table.td.color.normal};
     vertical-align: middle;
     max-width: 350px;
     word-wrap: break-word;
     &.break-spaces {
       white-space: break-spaces;
+    }
+    &:first-child {
+      padding-left: ${({ theme }) => theme.layout.gutter};
     }
   }
 

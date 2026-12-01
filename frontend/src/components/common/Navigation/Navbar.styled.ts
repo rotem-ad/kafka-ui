@@ -2,33 +2,38 @@ import styled from 'styled-components';
 
 const Navbar = styled.nav`
   display: flex;
+  gap: 20px;
+  padding: 0 ${({ theme }) => theme.layout.gutter};
   border-bottom: 1px ${({ theme }) => theme.primaryTab.borderColor.nav} solid;
   height: ${({ theme }) => theme.primaryTab.height};
   & a {
-    height: 40px;
-    min-width: 96px;
-    padding: 0 16px;
+    height: ${({ theme }) => theme.primaryTab.height};
+    padding: 0;
+    margin-bottom: -1px;
     display: flex;
     justify-content: center;
     align-items: center;
     font-weight: 500;
-    font-size: 14px;
+    font-size: 13px;
     white-space: nowrap;
     color: ${({ theme }) => theme.primaryTab.color.normal};
-    border-bottom: 1px ${({ theme }) => theme.default.transparentColor} solid;
+    border-bottom: 2px ${({ theme }) => theme.default.transparentColor} solid;
     &.is-active {
-      border-bottom: 1px ${({ theme }) => theme.primaryTab.borderColor.active}
-        solid;
+      border-bottom-color: ${({ theme }) =>
+        theme.primaryTab.borderColor.active};
       color: ${({ theme }) => theme.primaryTab.color.active};
     }
     &.is-disabled {
       color: ${(props) => props.theme.primaryTab.color.disabled};
-      border-bottom: 1px ${({ theme }) => theme.default.transparentColor};
       cursor: not-allowed;
     }
     &:hover:not(.is-active, .is-disabled) {
-      border-bottom: 1px ${({ theme }) => theme.default.transparentColor} solid;
       color: ${({ theme }) => theme.primaryTab.color.hover};
+    }
+    &:focus-visible {
+      outline: 2px solid ${({ theme }) => theme.input.borderColor.focus};
+      outline-offset: 2px;
+      border-radius: 2px;
     }
   }
 `;
