@@ -6,7 +6,7 @@ export const SelectPanel = styled(ReactMultiSelect)<{
   height?: string;
 }>`
   min-width: 160px;
-  font-size: 14px;
+  font-size: 13px;
   padding-right: 12px;
   .dropdown-container:focus-within {
     box-shadow: none !important;

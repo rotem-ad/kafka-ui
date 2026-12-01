@@ -101,7 +101,7 @@ export const OptionList = styled.ul`
   }
 
   &::-webkit-scrollbar-thumb {
-    border-radius: 4px;
+    border-radius: 6px;
     background-color: ${({ theme }) =>
       theme.select.optionList.scrollbar.backgroundColor};
   }
@@ -116,7 +116,7 @@ export const Option = styled.li<OptionProps>`
   align-items: center;
   list-style: none;
   padding: 5px 8px;
-  border-radius: 4px;
+  border-radius: 6px;
   cursor: ${({ disabled }) => (disabled ? 'not-allowed' : 'pointer')};
   gap: 5px;
   color: ${({ theme, disabled }) =>

@@ -42,7 +42,7 @@ export const ServiceDataTextContainer = styled.div`
 export const ServiceNameStyled = styled.span(
   ({ theme }) => css`
     color: ${theme.auth_page.signIn.authCard.serviceNamecolor};
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 500;
     line-height: 24px;
   `
@@ -60,6 +60,6 @@ export const ServiceTextStyled = styled.span(
 export const ServiceButton = styled(Button)`
   width: 100%;
   border-radius: 8px;
-  font-size: 14px;
+  font-size: 13px;
   text-decoration: none;
 `;

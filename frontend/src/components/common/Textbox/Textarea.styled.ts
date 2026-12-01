@@ -3,7 +3,7 @@ import styled, { css } from 'styled-components';
 export const Textarea = styled.textarea(
   ({ theme: { textArea } }) => css`
     border: 1px ${textArea.borderColor.normal} solid;
-    border-radius: 4px;
+    border-radius: 6px;
     width: 100%;
     padding: 12px;
     padding-top: 6px;
@@ -11,7 +11,7 @@ export const Textarea = styled.textarea(
     background-color: ${({ theme }) => theme.schema.backgroundColor.textarea};
     &::placeholder {
       color: ${textArea.color.placeholder.normal};
-      font-size: 14px;
+      font-size: 13px;
     }
     &:hover {
       border-color: ${textArea.borderColor.hover};

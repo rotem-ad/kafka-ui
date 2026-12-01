@@ -96,7 +96,7 @@ const MultiSelect = styled(ReactMultiSelect)<{
 
       &::before {
         border-width: 2px !important;
-        border-radius: 4px !important;
+        border-radius: 6px !important;
         border-color: ${({ theme }) => theme.select.color.active} !important;
         background-color: ${({ theme }) =>
           theme.select.backgroundColor.active} !important;

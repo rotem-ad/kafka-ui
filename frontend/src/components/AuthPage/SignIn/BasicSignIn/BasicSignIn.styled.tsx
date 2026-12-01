@@ -44,13 +44,13 @@ export const ErrorMessage = styled.div`
   align-items: center;
   justify-content: center;
   font-weight: 400;
-  font-size: 14px;
+  font-size: 13px;
   line-height: 20px;
 `;
 
 export const ErrorMessageText = styled.span`
   ${({ theme }) => theme.auth_page.signIn.errorMessage};
   font-weight: 400;
-  font-size: 14px;
+  font-size: 13px;
   line-height: 20px;
 `;

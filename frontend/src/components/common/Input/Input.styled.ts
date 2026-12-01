@@ -94,7 +94,7 @@ export const FormError = styled.p`
 `;
 
 export const InputHint = styled.p`
-  font-size: 0.85rem;
+  font-size: 12px;
   margin-top: 0.25rem;
   color: ${({ theme }) => theme.checkbox.hint};
 `;

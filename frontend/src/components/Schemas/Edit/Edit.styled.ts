@@ -41,7 +41,7 @@ export const EditorContainer = styled.div(
     padding: 16px;
     & > h4 {
       font-weight: 500;
-      font-size: 16px;
+      font-size: 14px;
       line-height: 24px;
       padding-bottom: 16px;
       color: ${theme.heading.h4};

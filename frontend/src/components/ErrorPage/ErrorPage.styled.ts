@@ -24,14 +24,14 @@ export const TextContainer = styled.div`
 `;
 
 export const Title = styled.div`
-  font-size: 18px;
+  font-size: 16px;
   line-height: 28px;
   font-weight: 600;
   color: ${({ theme }) => theme.default.color.normal};
 `;
 
 export const Text = styled.div`
-  font-size: 14px;
+  font-size: 13px;
   line-height: 20px;
   font-weight: 400;
   color: ${({ theme }) => theme.default.color.normal};

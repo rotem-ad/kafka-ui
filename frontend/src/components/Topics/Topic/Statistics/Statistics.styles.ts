@@ -46,7 +46,7 @@ export const ProgressBarWrapper = styled.div`
 `;
 
 export const ProgressPct = styled.span`
-  font-size: 15px;
+  font-size: 14px;
   font-weight: bold;
   line-height: 1.5;
   color: ${({ theme }) => theme.statistics.progressPctColor};

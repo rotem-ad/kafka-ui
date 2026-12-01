@@ -13,7 +13,7 @@ export const SignInStyled = styled.div`
 export const SignInTitle = styled.span(
   ({ theme }) => css`
     color: ${theme.auth_page.signIn.titleColor};
-    font-size: 24px;
+    font-size: 20px;
     font-weight: 600;
   `
 );

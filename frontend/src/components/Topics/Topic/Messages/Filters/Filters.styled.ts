@@ -98,7 +98,7 @@ export const ListItem = styled.li`
 `;
 
 export const InfoHeading = styled.div`
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 500;
   line-height: 1.5;
   margin-bottom: 10px;
@@ -106,7 +106,7 @@ export const InfoHeading = styled.div`
 `;
 
 export const InfoParagraph = styled.div`
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 400;
   line-height: 1.5;
   margin-bottom: 10px;
@@ -135,7 +135,7 @@ export const QuestionIconContainer = styled.button`
 
 export const NoSavedFilter = styled.p`
   color: ${({ theme }) => theme.default.color.normal};
-  font-size: 16px;
+  font-size: 14px;
   margin-top: 10px;
 `;
 export const SavedFiltersContainer = styled.div`
@@ -146,7 +146,7 @@ export const SavedFiltersContainer = styled.div`
 `;
 
 export const SavedFilterName = styled.div`
-  font-size: 14px;
+  font-size: 13px;
   line-height: 20px;
   color: ${({ theme }) => theme.savedFilter.filterName};
 `;
@@ -179,7 +179,7 @@ export const DeleteSavedFilter = styled.button`
 
 export const FilterEdit = styled.button`
   font-weight: 500;
-  font-size: 14px;
+  font-size: 13px;
   line-height: 20px;
   background-color: transparent;
   border: none;
@@ -200,7 +200,7 @@ export const SavedFilter = styled.div.attrs({
   justify-content: space-between;
   padding: 5px;
   height: 32px;
-  border-radius: 4px;
+  border-radius: 6px;
   align-items: center;
   cursor: pointer;
   &:hover ${FilterOptions} {
@@ -221,8 +221,8 @@ export const ActiveSmartFilter = styled.div`
   height: 32px;
   color: ${({ theme }) => theme.activeFilter.color};
   background: ${({ theme }) => theme.activeFilter.backgroundColor};
-  border-radius: 4px;
-  font-size: 14px;
+  border-radius: 6px;
+  font-size: 13px;
   line-height: 20px;
 `;
 
@@ -357,7 +357,7 @@ export const SavedFilterClearAll = styled.button`
   background-color: transparent;
   border: none;
   cursor: pointer;
-  font-size: 16px;
+  font-size: 14px;
 
   &:disabled {
     opacity: 0.5;

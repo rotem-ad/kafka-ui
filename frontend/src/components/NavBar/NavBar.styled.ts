@@ -103,7 +103,7 @@ export const Hyperlink = styled(Link)(
     font-family: ${theme.fonts.sans};
     font-style: normal;
     font-weight: 600;
-    font-size: 14px;
+    font-size: 13px;
     line-height: 20px;
     letter-spacing: -0.01em;
 

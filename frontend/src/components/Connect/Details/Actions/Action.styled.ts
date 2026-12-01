@@ -12,12 +12,12 @@ export const ButtonLabel = styled.span`
 export const RestartButton = styled.div`
   padding: 0 12px;
   border: none;
-  border-radius: 4px;
+  border-radius: 6px;
   display: flex;
   -webkit-align-items: center;
   background: ${({ theme }) => theme.button.primary.backgroundColor.normal};
   color: ${({ theme }) => theme.button.primary.color.normal};
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
   height: 32px;
 `;

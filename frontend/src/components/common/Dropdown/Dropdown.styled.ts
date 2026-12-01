@@ -23,8 +23,8 @@ export const Dropdown = styled(ControlledMenu)(
       border: 1px solid ${dropdown.borderColor};
       box-shadow: 0 4px 16px ${dropdown.shadow};
       padding: 8px 4px;
-      border-radius: 4px;
-      font-size: 14px;
+      border-radius: 6px;
+      font-size: 13px;
       background-color: ${dropdown.backgroundColor};
       text-align: left;
       cursor: auto;

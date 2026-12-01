@@ -66,7 +66,7 @@ export const Sidebar = styled.div<{ $visible: boolean }>(
     &::-webkit-scrollbar-thumb {
       width: 8px;
       background-color: ${theme.scrollbar.thumbColor.normal};
-      border-radius: 4px;
+      border-radius: 6px;
     }
 
     &:hover::-webkit-scrollbar-thumb {

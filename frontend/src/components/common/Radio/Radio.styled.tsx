@@ -41,7 +41,7 @@ export const Container = styled.div`
   display: flex;
 
   ${Item}:first-child {
-    border-radius: 4px 0px 0px 4px;
+    border-radius: 6px 0 0 6px;
   }
 
   ${Item}:last-child {

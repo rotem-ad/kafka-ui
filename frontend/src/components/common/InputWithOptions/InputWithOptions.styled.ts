@@ -38,7 +38,7 @@ export const Input = styled.input<InputProps>(
   ({ theme: { input }, inputSize }) => css`
     background-color: ${input.backgroundColor.normal};
     border: 1px ${input.borderColor.normal} solid;
-    border-radius: 4px;
+    border-radius: 6px;
     color: ${input.color.normal};
     height: ${inputSize && `${INPUT_SIZES[inputSize]}px`
       ? `${INPUT_SIZES[inputSize]}px`
@@ -46,11 +46,11 @@ export const Input = styled.input<InputProps>(
     width: 100%;
     padding-left: 12px;
     padding-right: 30px;
-    font-size: 14px;
+    font-size: 13px;
 
     &::placeholder {
       color: ${input.color.placeholder.normal};
-      font-size: 14px;
+      font-size: 13px;
     }
     &:hover {
       border-color: ${input.borderColor.hover};
@@ -86,8 +86,8 @@ export const OptionList = styled.ul`
   margin-top: 4px;
   background-color: ${({ theme }) => theme.select.backgroundColor.normal};
   border: 1px ${({ theme }) => theme.select.borderColor.normal} solid;
-  border-radius: 4px;
-  font-size: 14px;
+  border-radius: 6px;
+  font-size: 13px;
   line-height: 18px;
   color: ${({ theme }) => theme.select.color.normal};
   overflow-y: auto;
@@ -104,7 +104,7 @@ export const OptionList = styled.ul`
   }
 
   &::-webkit-scrollbar-thumb {
-    border-radius: 4px;
+    border-radius: 6px;
     background-color: ${({ theme }) =>
       theme.select.optionList.scrollbar.backgroundColor};
   }

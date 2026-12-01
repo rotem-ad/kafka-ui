@@ -1,5 +1,12 @@
 import styled from 'styled-components';
 
+const aclTagColor = (chipType?: string) => {
+  if (chipType === 'success') return 'green';
+  if (chipType === 'danger') return 'red';
+  if (chipType === 'secondary') return 'secondary';
+  return 'gray';
+};
+
 export const Container = styled.div``;
 
 export const EnumCell = styled.div`
@@ -18,20 +25,11 @@ export const Chip = styled.div<{
   padding: 2px 8px;
   font-size: 12px;
   line-height: 16px;
-  border-radius: 16px;
-  color: ${({ theme }) => theme.tag.color};
-  background-color: ${({ theme, chipType }) => {
-    switch (chipType) {
-      case 'success':
-        return theme.tag.backgroundColor.green;
-      case 'danger':
-        return theme.tag.backgroundColor.red;
-      case 'secondary':
-        return theme.tag.backgroundColor.secondary;
-      default:
-        return theme.tag.backgroundColor.gray;
-    }
-  }};
+  border-radius: 5px;
+  font-weight: 500;
+  color: ${({ theme, chipType }) => theme.tag.text[aclTagColor(chipType)]};
+  background-color: ${({ theme, chipType }) =>
+    theme.tag.backgroundColor[aclTagColor(chipType)]};
 `;
 
 export const PatternCell = styled.div`

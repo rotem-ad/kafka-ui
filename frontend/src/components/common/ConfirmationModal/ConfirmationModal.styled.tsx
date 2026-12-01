@@ -39,7 +39,7 @@ export const Modal = styled.div(
 );
 
 export const Header = styled.div`
-  font-size: 20px;
+  font-size: 16px;
   text-align: start;
   padding: 16px;
   width: 100%;

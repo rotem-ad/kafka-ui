@@ -126,7 +126,7 @@ export const ChevronClickArea = styled.div`
   cursor: pointer;
   padding: 4px 6px;
   margin: -4px -6px;
-  border-radius: 4px;
+  border-radius: 6px;
 `;
 
 export const ChevronWrapper = styled.svg.attrs({

@@ -8,7 +8,8 @@ export const Wrapper = styled.div`
   flex-wrap: wrap;
 
   & > * {
-    flex: 1 1 auto;
+    flex: 1 1 0;
+    min-width: min-content;
   }
 `;
 

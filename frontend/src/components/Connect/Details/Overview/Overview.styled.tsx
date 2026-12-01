@@ -3,7 +3,7 @@ import styled, { css } from 'styled-components';
 export const WorkerInfo = styled.p(
   ({ theme: { modal } }) => css`
     margin: 4px 0 0 0;
-    font-size: 14px;
+    font-size: 13px;
     color: ${modal.contentColor};
   `
 );
