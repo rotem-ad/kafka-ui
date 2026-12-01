@@ -18,6 +18,15 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useLocalStorage } from 'lib/hooks/useLocalStorage';
 import { ClusterColorKey } from 'theme/theme';
 import useScrollIntoView from 'lib/hooks/useScrollIntoView';
+import {
+  AclIcon,
+  BrokersIcon,
+  ConnectIcon,
+  ConsumersIcon,
+  KsqlIcon,
+  SchemaIcon,
+  TopicsIcon,
+} from 'components/Nav/Menu/MenuIcons';
 
 interface ClusterMenuProps {
   name: Cluster['name'];
@@ -79,22 +88,26 @@ const ClusterMenu: FC<ClusterMenuProps> = ({
             isActive={getIsMenuItemActive(clusterBrokersPath(name))}
             to={clusterBrokersPath(name)}
             title="Brokers"
+            icon={<BrokersIcon />}
           />
           <MenuItem
             isActive={getIsMenuItemActive(clusterTopicsPath(name))}
             to={clusterTopicsPath(name)}
             title="Topics"
+            icon={<TopicsIcon />}
           />
           <MenuItem
             isActive={getIsMenuItemActive(clusterConsumerGroupsPath(name))}
             to={clusterConsumerGroupsPath(name)}
             title="Consumers"
+            icon={<ConsumersIcon />}
           />
           {hasFeatureConfigured(ClusterFeaturesEnum.SCHEMA_REGISTRY) && (
             <MenuItem
               isActive={getIsMenuItemActive(clusterSchemasPath(name))}
               to={clusterSchemasPath(name)}
               title="Schema Registry"
+              icon={<SchemaIcon />}
             />
           )}
           {hasFeatureConfigured(ClusterFeaturesEnum.KAFKA_CONNECT) && (
@@ -106,6 +119,7 @@ const ClusterMenu: FC<ClusterMenuProps> = ({
               }
               to={kafkaConnectPath(name)}
               title="Kafka Connect"
+              icon={<ConnectIcon />}
             />
           )}
           {hasFeatureConfigured(ClusterFeaturesEnum.KSQL_DB) && (
@@ -113,6 +127,7 @@ const ClusterMenu: FC<ClusterMenuProps> = ({
               isActive={getIsMenuItemActive(clusterKsqlDbPath(name))}
               to={clusterKsqlDbPath(name)}
               title="KSQL DB"
+              icon={<KsqlIcon />}
             />
           )}
           {(hasFeatureConfigured(ClusterFeaturesEnum.KAFKA_ACL_VIEW) ||
@@ -121,6 +136,7 @@ const ClusterMenu: FC<ClusterMenuProps> = ({
               isActive={getIsMenuItemActive(clusterACLPath(name))}
               to={clusterACLPath(name)}
               title="ACL"
+              icon={<AclIcon />}
             />
           )}
         </S.List>

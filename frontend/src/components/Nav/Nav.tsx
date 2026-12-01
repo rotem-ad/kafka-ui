@@ -1,19 +1,27 @@
 import React, { type FC } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useClusters } from 'lib/hooks/api/clusters';
 import useCurrentClusterName from 'lib/hooks/useCurrentClusterName';
 
 import * as S from './Nav.styled';
 import MenuItem from './Menu/MenuItem';
 import ClusterMenu from './ClusterMenu/ClusterMenu';
+import { DashboardIcon } from './Menu/MenuIcons';
 
 const Nav: FC = () => {
   const clusters = useClusters();
   const clusterName = useCurrentClusterName();
+  const { pathname } = useLocation();
 
   return (
     <aside aria-label="Sidebar Menu">
       <S.List>
-        <MenuItem variant="primary" to="/" title="Dashboard" />
+        <MenuItem
+          to="/"
+          title="Dashboard"
+          icon={<DashboardIcon />}
+          isActive={pathname === '/' || pathname === '/ui'}
+        />
       </S.List>
       {clusters.isSuccess &&
         clusters.data.map((cluster) => (

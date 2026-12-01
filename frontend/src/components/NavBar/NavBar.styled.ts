@@ -16,7 +16,8 @@ export const Navbar = styled.nav(
     right: 0;
     z-index: 30;
     background-color: ${theme.menu.header.backgroundColor};
-    min-height: 3.25rem;
+    height: ${theme.layout.navBarHeight};
+    padding: 0 12px 0 8px;
   `
 );
 
@@ -25,15 +26,19 @@ export const NavbarBrand = styled.div`
   justify-content: flex-end;
   align-items: center !important;
   flex-shrink: 0;
-  min-height: 3.25rem;
-  padding-left: 8px;
+  gap: 4px;
 `;
 
 export const SocialLink = styled.a(
   ({ theme: { icons } }) => css`
-    display: block;
-    margin-top: 5px;
+    display: flex;
+    align-items: center;
     cursor: pointer;
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
     fill: ${icons.discord.normal};
 
     &:hover {
@@ -69,8 +74,7 @@ export const SocialLink = styled.a(
 export const NavbarSocial = styled.div`
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin: 5px 10px 5px;
+  gap: 12px;
 `;
 
 export const NavbarItem = styled.div`
@@ -80,7 +84,7 @@ export const NavbarItem = styled.div`
   flex-shrink: 0;
   align-items: center;
   line-height: 1.5;
-  padding: 0.5rem 0.75rem;
+  padding: 0 4px;
 `;
 
 export const Hyperlink = styled(Link)(
@@ -94,13 +98,19 @@ export const Hyperlink = styled(Link)(
     gap: 8px;
 
     margin: 0;
-    padding: 0.5rem 0.6rem;
+    padding: 0 4px;
 
-    font-family: Inter, sans-serif;
+    font-family: ${theme.fonts.sans};
     font-style: normal;
-    font-weight: bold;
-    font-size: 22px;
-    line-height: 16px;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: -0.01em;
+
+    svg {
+      width: 14px;
+      height: 18px;
+    }
     color: ${theme.default.color.normal};
 
     &:hover {

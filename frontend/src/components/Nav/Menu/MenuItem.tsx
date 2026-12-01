@@ -8,6 +8,7 @@ export interface MenuItemProps {
   title: string;
   variant?: 'primary' | 'secondary';
   isActive?: boolean;
+  icon?: React.ReactNode;
 }
 
 const MenuItem: FC<MenuItemProps> = ({
@@ -15,10 +16,12 @@ const MenuItem: FC<MenuItemProps> = ({
   to,
   isActive,
   variant = 'secondary',
+  icon,
 }) => (
   <NavLink to={to} title={title}>
     <S.MenuItem $isActive={isActive} $variant={variant}>
-      {title}
+      {icon && <S.Icon>{icon}</S.Icon>}
+      <S.Title>{title}</S.Title>
     </S.MenuItem>
   </NavLink>
 );

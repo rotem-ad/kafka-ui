@@ -34,7 +34,7 @@ export const Sidebar = styled.div<{ $visible: boolean }>(
     top: ${theme.layout.navBarHeight};
     left: 0;
     bottom: 0;
-    padding: 16px;
+    padding: 12px 8px;
     scrollbar-gutter: stable;
     scrollbar-width: thin;
     overflow-y: auto;
@@ -43,7 +43,7 @@ export const Sidebar = styled.div<{ $visible: boolean }>(
       opacity 0.25s,
       transform 0.25s,
       -webkit-transform 0.25s;
-    background: ${theme.default.backgroundColor};
+    background: ${theme.menu.side};
     transform: ${$visible ? 'translateX(0)' : 'translateX(-100%)'};
 
     @media screen and (max-width: 1024px) {

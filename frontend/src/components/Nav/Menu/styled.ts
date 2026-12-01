@@ -12,25 +12,33 @@ export const MenuItem = styled('li').attrs({ role: 'menuitem' })<{
   $isActive?: boolean;
 }>(
   ({ theme, $variant, $isActive }) => css`
-    font-size: 14px;
-    font-weight: ${theme.menu[$isActive ? 'primary' : $variant].fontWeight};
-    min-height: 28px;
+    font-size: 13px;
+    font-weight: ${theme.menu[$variant].fontWeight};
+    min-height: 30px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    line-height: 17px;
+    gap: 10px;
+    line-height: 20px;
     user-select: none;
     width: 100%;
-    padding: 4px 8px;
+    padding: 0 10px;
     cursor: pointer;
     text-decoration: none;
-    border-radius: 8px;
+    border-radius: ${theme.radius.control};
     background-color: ${$isActive
       ? theme.menu[$variant].backgroundColor.active
       : theme.menu[$variant].backgroundColor.normal};
     color: ${$isActive
       ? theme.menu[$variant].color.active
       : theme.menu[$variant].color.normal};
+    ${$isActive &&
+    $variant === 'secondary' &&
+    css`
+      box-shadow:
+        0 0 0 1px ${theme.menu.activeBorder},
+        0 1px 2px ${theme.dropdown.shadow};
+    `}
 
     &:hover {
       background-color: ${theme.menu[$variant].backgroundColor.hover};
@@ -43,22 +51,40 @@ export const MenuItem = styled('li').attrs({ role: 'menuitem' })<{
       }
     }
 
-    &:active {
-      background-color: ${theme.menu[$variant].backgroundColor.active};
-      color: ${theme.menu[$variant].color.active};
+    ${$isActive &&
+    css`
+      &:hover {
+        background-color: ${theme.menu[$variant].backgroundColor.active};
+      }
+    `}
+
+    &:focus-visible {
+      outline: 2px solid ${theme.input.borderColor.focus};
+      outline-offset: -2px;
     }
   `
 );
 
+export const Icon = styled.span`
+  display: flex;
+  flex: none;
+  width: 16px;
+  height: 16px;
+`;
+
 export const ContentWrapper = styled.div`
   display: flex;
   align-items: center;
-  column-gap: 4px;
+  column-gap: 8px;
   width: 100%;
+  min-width: 0;
 `;
 
 export const Title = styled.div`
   width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 `;
 
 export const StatusIconWrapper = styled.svg.attrs({
@@ -66,8 +92,11 @@ export const StatusIconWrapper = styled.svg.attrs({
   xmlns: 'http://www.w3.org/2000/svg',
 })`
   fill: none;
-  width: 6px;
-  height: 6px;
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin: 0 4px 0 4px;
+  overflow: visible;
 `;
 
 export const StatusIcon = styled.circle.attrs({

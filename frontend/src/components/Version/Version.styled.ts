@@ -6,10 +6,10 @@ export const Wrapper = styled.div`
 `;
 
 const textStyle = css`
-  font-family: Inter, sans-serif;
+  font-family: ${({ theme }) => theme.fonts.mono};
   font-style: normal;
   font-weight: normal;
-  font-size: 14px;
+  font-size: 11.5px;
   line-height: 20px;
 `;
 
