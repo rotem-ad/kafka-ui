@@ -1,11 +1,15 @@
 import styled from 'styled-components';
 
 export const Container = styled.div`
-  width: 216px;
-  height: 68px;
-  border-radius: 12px;
-  padding: 12px 16px;
+  width: 200px;
+  min-height: 64px;
+  padding: 10px 16px;
   background: ${({ theme }) => theme.kafkaConectClusters.statistic.background};
+  font-variant-numeric: tabular-nums;
+
+  & + & {
+    border-left: 1px solid ${({ theme }) => theme.layout.stuffBorderColor};
+  }
 `;
 
 export const Header = styled.span`

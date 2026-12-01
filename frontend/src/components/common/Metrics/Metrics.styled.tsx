@@ -1,63 +1,70 @@
 import styled, { css } from 'styled-components';
 
 export const Wrapper = styled.div`
-  padding: 1.5rem 1rem;
+  padding: 16px ${({ theme }) => theme.layout.gutter} 20px;
   background: ${({ theme }) => theme.metrics.backgroundColor};
-  margin-bottom: 0.5rem !important;
   display: flex;
   gap: 16px;
   flex-wrap: wrap;
 `;
 
 export const IndicatorWrapper = styled.div`
-  background-color: ${({ theme }) => theme.default.backgroundColor};
-  height: 68px;
+  background-color: ${({ theme }) => theme.metrics.wrapper};
+  min-height: 64px;
   width: fit-content;
-  min-width: 150px;
+  min-width: 140px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  padding: 12px 16px;
-  box-shadow: 3px 3px 3px rgba(0, 0, 0, 0.08);
+  gap: 2px;
+  padding: 10px 16px;
   flex-grow: 1;
   color: ${({ theme }) => theme.default.color.normal};
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  font-variant-numeric: tabular-nums;
+
+  /* hairlines on the left and top; the wrapper clips them on the outer edge */
+  box-shadow:
+    -1px 0 0 0 ${({ theme }) => theme.layout.stuffBorderColor},
+    0 -1px 0 0 ${({ theme }) => theme.layout.stuffBorderColor};
 `;
 
 export const IndicatorTitle = styled.div`
   font-weight: 500;
   font-size: 12px;
+  line-height: 16px;
   color: ${({ theme }) => theme.metrics.indicator.titleColor};
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
 `;
 
 export const IndicatorsWrapper = styled.div`
   display: flex;
-  gap: 2px;
   flex-wrap: wrap;
-  border-radius: 8px;
-  overflow: auto;
-  box-shadow: 3px 3px 3px rgba(0, 0, 0, 0.08);
-  color: ${({ theme }) => theme.metrics.wrapper};
+  border: 1px solid ${({ theme }) => theme.layout.stuffBorderColor};
+  border-radius: ${({ theme }) => theme.radius.card};
+  overflow: hidden;
 `;
 
 export const SectionTitle = styled.h5`
-  font-weight: 500;
-  margin: 0 0 0.5rem 16px;
-  font-size: 100%;
+  font-weight: 600;
+  margin: 0 0 8px;
+  font-size: 13px;
   color: ${({ theme }) => theme.metrics.sectionTitle};
 `;
 
 export const LightText = styled.span`
   color: ${({ theme }) => theme.metrics.indicator.lightTextColor};
-  font-size: 14px;
+  font-size: 13px;
+  font-weight: 400;
 `;
 
 export const RedText = styled.span`
   color: ${({ theme }) => theme.metrics.indicator.warningTextColor};
-  font-size: 14px;
 `;
 
 export const CircularAlertWrapper = styled.svg.attrs({
@@ -67,8 +74,8 @@ export const CircularAlertWrapper = styled.svg.attrs({
 })`
   grid-area: status;
   fill: none;
-  width: 4px;
-  height: 4px;
+  width: 6px;
+  height: 6px;
 `;
 
 export const CircularAlert = styled.circle.attrs({
