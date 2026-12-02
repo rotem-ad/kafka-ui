@@ -248,18 +248,6 @@ const Filters: React.FC<FiltersProps> = ({
             selectSize="M"
             placeholder="Value Serde"
           />
-          <Select
-            id="selectMessagesLimit"
-            aria-label="Messages per page"
-            onChange={setLimit}
-            options={MESSAGES_LIMIT_OPTIONS.map((n) => ({
-              value: n,
-              label: `${n} per page`,
-            }))}
-            value={limit}
-            minWidth="130px"
-            selectSize="M"
-          />
           <Button
             type="submit"
             buttonType="secondary"
@@ -304,6 +292,18 @@ const Filters: React.FC<FiltersProps> = ({
           <PlusIcon />
           Add Filters
         </Button>
+        <Select
+          id="selectMessagesLimit"
+          aria-label="Messages per page"
+          onChange={setLimit}
+          options={MESSAGES_LIMIT_OPTIONS.map((n) => ({
+            value: n,
+            label: `${n} per page`,
+          }))}
+          value={limit}
+          minWidth="130px"
+          selectSize="M"
+        />
         {smartFilter && (
           <S.ActiveSmartFilter data-testid="activeSmartFilter">
             <S.SmartFilterName>{smartFilter.id}</S.SmartFilterName>
