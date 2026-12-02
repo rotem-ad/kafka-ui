@@ -32,9 +32,9 @@ const FiltersMetrics: FC<FiltersMetricsProps> = ({
       padding="16px 0"
     >
       <S.Message>{!isLiveMode(mode) && isFetching && phaseMessage}</S.Message>
-      <S.MessageLoading isLive={isLiveMode(mode) && isFetching}>
+      <S.MessageLoading $isVisible={isFetching}>
         <S.MessageLoadingSpinner isFetching={isFetching} />
-        Loading messages...
+        {isLiveMode(mode) && 'Loading messages...'}
         <S.StopLoading onClick={abortFetchData}>Stop loading</S.StopLoading>
       </S.MessageLoading>
       <S.Message />

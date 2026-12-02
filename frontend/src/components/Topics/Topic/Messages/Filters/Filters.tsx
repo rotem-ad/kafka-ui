@@ -15,7 +15,10 @@ import { getSerdeOptions } from 'components/Topics/Topic/SendMessage/utils';
 import { useSerdes } from 'lib/hooks/api/topicMessages';
 import useAppParams from 'lib/hooks/useAppParams';
 import { RouteParamsClusterTopic } from 'lib/paths';
-import { useMessagesFilters } from 'lib/hooks/useMessagesFilters';
+import {
+  MESSAGES_LIMIT_OPTIONS,
+  useMessagesFilters,
+} from 'lib/hooks/useMessagesFilters';
 import { ModeOptions } from 'lib/hooks/filterUtils';
 import { useTopicDetails } from 'lib/hooks/api/topics';
 import EditIcon from 'components/common/Icons/EditIcon';
@@ -107,6 +110,8 @@ const Filters: React.FC<FiltersProps> = ({
     setOffsetValue,
     search,
     setSearch,
+    limit,
+    setLimit,
     partitions: p,
     setPartition,
     smartFilter,
@@ -242,6 +247,18 @@ const Filters: React.FC<FiltersProps> = ({
             minWidth="170px"
             selectSize="M"
             placeholder="Value Serde"
+          />
+          <Select
+            id="selectMessagesLimit"
+            aria-label="Messages per page"
+            onChange={setLimit}
+            options={MESSAGES_LIMIT_OPTIONS.map((n) => ({
+              value: n,
+              label: `${n} per page`,
+            }))}
+            value={limit}
+            minWidth="130px"
+            selectSize="M"
           />
           <Button
             type="submit"

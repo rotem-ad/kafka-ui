@@ -3,6 +3,7 @@ import {
   calculateTimer,
   formatMilliseconds,
   timeAgo,
+  formatTimestamp,
 } from 'lib/dateTimeHelpers';
 
 const startedAt = 1664891890889;
@@ -108,5 +109,16 @@ describe('timeAgo', () => {
     const result = timeAgo(sixtyDaysAgo);
     // Should return a locale date string, not "X days ago"
     expect(result).not.toContain('days ago');
+  });
+});
+
+describe('formatTimestamp', () => {
+  it('pads milliseconds to 3 digits', () => {
+    const result = formatTimestamp({
+      timestamp: Date.UTC(2026, 0, 1, 10, 0, 0, 5),
+      timezone: 'UTC',
+      withMilliseconds: true,
+    });
+    expect(result.endsWith('.005')).toBe(true);
   });
 });

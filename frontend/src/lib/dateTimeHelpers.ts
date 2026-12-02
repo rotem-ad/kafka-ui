@@ -34,7 +34,7 @@ export const formatTimestamp = ({
   let formattedTimestamp = date.toLocaleString(language || [], formatOptions);
 
   if (withMilliseconds) {
-    formattedTimestamp += `.${date.getMilliseconds()}`;
+    formattedTimestamp += `.${String(date.getMilliseconds()).padStart(3, '0')}`;
   }
 
   return formattedTimestamp;
