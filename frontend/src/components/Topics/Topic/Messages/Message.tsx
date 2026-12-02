@@ -145,19 +145,23 @@ const Message: React.FC<Props> = ({ message, keyFilters, contentFilters }) => {
           </Ellipsis>
         </S.DataCell>
         <S.DataCell title={value} $mono $muted>
-          <S.Metadata>
-            <S.MetadataValue>
-              <Ellipsis text={renderFilteredJson(value, contentFilters)}>
-                {valueSerde === 'Fallback' && (
-                  <Tooltip
-                    value={<WarningRedIcon />}
-                    content="Fallback serde was used"
-                    placement="left"
-                  />
-                )}
-              </Ellipsis>
-            </S.MetadataValue>
-          </S.Metadata>
+          {value == null ? (
+            <S.Tombstone>Tombstone · null value</S.Tombstone>
+          ) : (
+            <S.Metadata>
+              <S.MetadataValue>
+                <Ellipsis text={renderFilteredJson(value, contentFilters)}>
+                  {valueSerde === 'Fallback' && (
+                    <Tooltip
+                      value={<WarningRedIcon />}
+                      content="Fallback serde was used"
+                      placement="left"
+                    />
+                  )}
+                </Ellipsis>
+              </S.MetadataValue>
+            </S.Metadata>
+          )}
         </S.DataCell>
         <td style={{ width: '5%' }}>
           <div style={{ visibility: vEllipsisOpen ? 'visible' : 'hidden' }}>

@@ -70,6 +70,19 @@ export const Partition = styled.span`
   font-weight: 500;
 `;
 
+export const Tombstone = styled.span`
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 5px;
+  background-color: ${({ theme }) => theme.tag.backgroundColor.yellow};
+  color: ${({ theme }) => theme.tag.text.yellow};
+  font-family: ${({ theme }) => theme.fonts.sans};
+  font-size: 11.5px;
+  font-weight: 500;
+`;
+
 export const ClickableRow = styled.tr<{ $open?: boolean }>`
   cursor: pointer;
   & > td {
