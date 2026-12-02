@@ -33,6 +33,7 @@ import {
   useRecreateTopic,
   useTopicConnectors,
   useTopicDetails,
+  useRefreshTopic,
 } from 'lib/hooks/api/topics';
 import {
   Action,
@@ -45,6 +46,7 @@ import SlidingSidebar from 'components/common/SlidingSidebar';
 import useBoolean from 'lib/hooks/useBoolean';
 import { useProduceMessage } from 'lib/hooks/useProduceMessage';
 import ResourcePageHeading from 'components/common/ResourcePageHeading/ResourcePageHeading';
+import RefreshControls from 'components/common/RefreshControls/RefreshControls';
 import { TopicActionsProvider } from 'components/contexts/TopicActionsContext';
 import ErrorPage from 'components/ErrorPage/ErrorPage';
 import BytesFormatted from 'components/common/BytesFormatted/BytesFormatted';
@@ -84,8 +86,15 @@ const Topic: React.FC = () => {
   const navigate = useNavigate();
   const deleteTopic = useDeleteTopic(clusterName);
   const recreateTopic = useRecreateTopic({ clusterName, topicName });
-  const { data, error, isSuccess, refetch, isLoading, isRefetching } =
-    useTopicDetails({ clusterName, topicName }, { retry: false });
+  const { data, error, isSuccess, refetch, isLoading } = useTopicDetails(
+    { clusterName, topicName },
+    { retry: false }
+  );
+  const refreshTopic = useRefreshTopic({ clusterName, topicName });
+  // The Messages tab has its own Refresh for the message search.
+  const isMessagesTab = pathname.endsWith(
+    `/${clusterTopicMessagesRelativePath}`
+  );
   const { data: connectors = [] } = useTopicConnectors({
     clusterName,
     topicName,
@@ -123,6 +132,12 @@ const Topic: React.FC = () => {
           ]
         }
       >
+        {!isMessagesTab && (
+          <RefreshControls
+            onRefresh={refreshTopic}
+            autoRefreshKey="topics-refresh-rate"
+          />
+        )}
         <ActionButton
           buttonSize="M"
           buttonType="primary"
@@ -215,7 +230,7 @@ const Topic: React.FC = () => {
         </Dropdown>
       </ResourcePageHeading>
 
-      {(isLoading || isRefetching) && <PageLoader />}
+      {isLoading && <PageLoader />}
 
       {error && (
         <ErrorPage

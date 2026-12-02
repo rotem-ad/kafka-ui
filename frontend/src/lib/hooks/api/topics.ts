@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+  clustersApiClient,
   consumerGroupsApiClient,
   messagesApiClient as messagesApi,
   messagesApiClient,
@@ -62,6 +63,42 @@ export const topicKeys = {
   acls: (props: ListTopicAclsRequest) =>
     [...topicKeys.details(props), 'acls'] as const,
 };
+
+// The topic list comes from a server cache that is refreshed every 30 s.
+// Ask the server to refresh it first. A read-only cluster refuses that call;
+// then we only reload what the server has.
+export function useRefreshTopicList(clusterName: ClusterName) {
+  const client = useQueryClient();
+  return React.useCallback(async () => {
+    await clustersApiClient
+      .updateClusterInfo({ clusterName })
+      .catch(() => undefined);
+    await client.refetchQueries({
+      queryKey: topicKeys.all(clusterName),
+      type: 'active',
+    });
+  }, [client, clusterName]);
+}
+
+// Reloads every query of one topic page that is on screen, plus consumer lag.
+export function useRefreshTopic(props: GetTopicDetailsRequest) {
+  const client = useQueryClient();
+  const { clusterName, topicName } = props;
+  return React.useCallback(
+    () =>
+      Promise.all([
+        client.refetchQueries({
+          queryKey: topicKeys.details({ clusterName, topicName }),
+          type: 'active',
+        }),
+        client.refetchQueries({
+          queryKey: ['clusters', clusterName, 'consumerGroupsLag'],
+          type: 'active',
+        }),
+      ]),
+    [client, clusterName, topicName]
+  );
+}
 
 export function useTopics(props: GetTopicsRequest) {
   const { clusterName, ...filters } = props;

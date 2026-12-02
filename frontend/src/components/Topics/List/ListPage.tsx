@@ -24,12 +24,15 @@ import useAppParams from 'lib/hooks/useAppParams';
 import { ClusterName } from 'lib/interfaces/cluster';
 import { DownloadCsvButton } from 'components/common/DownloadCsvButton/DownloadCsvButton';
 import { topicsApiClient } from 'lib/api';
+import RefreshControls from 'components/common/RefreshControls/RefreshControls';
+import { useRefreshTopicList } from 'lib/hooks/api/topics';
 
 const ListPage: React.FC = () => {
   const { clusterName } = useAppParams<{ clusterName: ClusterName }>();
   const { isReadOnly } = React.useContext(ClusterContext);
   const [searchParams, setSearchParams] = useSearchParams();
   const { isFtsEnabled } = useFts('topics');
+  const refreshTopicList = useRefreshTopicList(clusterName);
 
   // Set the search params to the url based on the localStorage value
   React.useEffect(() => {
@@ -95,6 +98,7 @@ const ListPage: React.FC = () => {
             filePrefix={`topics-${clusterName}`}
             fetchCsv={fetchCsv}
           />
+          <RefreshControls onRefresh={refreshTopicList} />
         </>
       </ResourcePageHeading>
       <ControlPanelWrapper hasInput>

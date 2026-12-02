@@ -6,7 +6,6 @@ import { useTopicConsumerGroups } from 'lib/hooks/api/topics';
 import { ColumnDef } from '@tanstack/react-table';
 import Table, { LinkCell, TagCell } from 'components/common/NewTable';
 import Search from 'components/common/Search/Search';
-import { RefreshRateSelect } from 'components/common/RefreshRateSelect/RefreshRateSelect';
 import { useLocalStorage } from 'lib/hooks/useLocalStorage';
 import {
   computeLagTrends,
@@ -41,7 +40,7 @@ const TopicConsumerGroups: React.FC = () => {
   const { data: consumerGroupsLag, isSuccess } = useGetConsumerGroupsLag({
     clusterName,
     ids: consumerGroups.map((cg) => cg.groupId),
-    pollingIntervalSec,
+    // The page header's auto refresh reloads the lag at this rate.
   });
 
   useEffect(() => {
@@ -124,8 +123,6 @@ const TopicConsumerGroups: React.FC = () => {
           placeholder="Search by Consumer Name"
           value={keyword}
         />
-
-        <RefreshRateSelect storageKey="topics-refresh-rate" />
       </S.SearchWrapper>
       <Table
         columns={columns}
