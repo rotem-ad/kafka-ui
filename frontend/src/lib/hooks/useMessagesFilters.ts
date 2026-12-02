@@ -15,6 +15,13 @@ import { useMessagesFiltersFields } from './useMessagesFiltersFields';
 import useAppParams from './useAppParams';
 
 const PER_PAGE = 100;
+// The server caps a page at polling.maxPageSize (500 by default).
+export const MESSAGES_LIMIT_OPTIONS = [50, 100, 200, 500];
+
+const toLimit = (value: string | null) => {
+  const limit = Number(value);
+  return MESSAGES_LIMIT_OPTIONS.includes(limit) ? limit : PER_PAGE;
+};
 
 const defaultModeValue = ModeOptions[0].value;
 
@@ -76,7 +83,10 @@ export function useMessagesFilters(topicName: string) {
   useEffect(() => {
     setSearchParams((params) => {
       initMessagesFiltersFields(params);
-      params.set(MessagesFilterKeys.limit, PER_PAGE.toString());
+      params.set(
+        MessagesFilterKeys.limit,
+        toLimit(params.get(MessagesFilterKeys.limit)).toString()
+      );
 
       if (!params.get(MessagesFilterKeys.mode)) {
         params.set(MessagesFilterKeys.mode, defaultModeValue);
@@ -107,6 +117,8 @@ export function useMessagesFilters(topicName: string) {
   const offset = searchParams.get(MessagesFilterKeys.offset) || undefined;
 
   const search = searchParams.get(MessagesFilterKeys.stringFilter) || '';
+
+  const limit = toLimit(searchParams.get(MessagesFilterKeys.limit));
 
   const partitions = (searchParams.get(MessagesFilterKeys.partitions) || '')
     .split(',')
@@ -173,6 +185,15 @@ export function useMessagesFilters(topicName: string) {
     setSearchParams((params) => {
       setMessagesFiltersField(MessagesFilterKeys.offset, newOffsetValue);
       params.set(MessagesFilterKeys.offset, newOffsetValue);
+      return params;
+    });
+  };
+
+  const setLimit = (newLimit: number) => {
+    setSearchParams((params) => {
+      setMessagesFiltersField(MessagesFilterKeys.limit, newLimit.toString());
+      params.set(MessagesFilterKeys.limit, newLimit.toString());
+      params.delete(MessagesFilterKeys.cursor);
       return params;
     });
   };
@@ -261,6 +282,8 @@ export function useMessagesFilters(topicName: string) {
     setOffsetValue,
     search,
     setSearch,
+    limit,
+    setLimit,
     partitions,
     setPartition,
     smartFilter,

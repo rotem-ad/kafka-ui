@@ -13,7 +13,7 @@ interface SavedFilterProps {
   selected: boolean;
 }
 interface MessageLoadingProps {
-  isLive: boolean;
+  $isVisible: boolean;
 }
 
 interface MessageLoadingSpinnerProps {
@@ -305,7 +305,7 @@ export const MessageLoading = styled.div.attrs({
 })<MessageLoadingProps>`
   color: ${({ theme }) => theme.heading.h3.color};
   font-size: ${({ theme }) => theme.heading.h3.fontSize};
-  display: ${({ isLive }) => (isLive ? 'flex' : 'none')};
+  display: ${({ $isVisible }) => ($isVisible ? 'flex' : 'none')};
   justify-content: space-around;
   width: 260px;
 `;

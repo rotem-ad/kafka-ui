@@ -28,6 +28,9 @@ interface UseTopicMessagesProps {
   topicName: TopicName;
 }
 
+// Live mode adds messages for as long as it runs; keep the newest ones only.
+export const MAX_LIVE_MESSAGES = 500;
+
 export const useTopicMessages = ({
   clusterName,
   topicName,
@@ -142,7 +145,10 @@ export const useTopicMessages = ({
               if (message) {
                 setMessages((prevMessages) => {
                   if (mode === PollingMode.TAILING) {
-                    return [message, ...prevMessages];
+                    return [message, ...prevMessages].slice(
+                      0,
+                      MAX_LIVE_MESSAGES
+                    );
                   }
                   return [...prevMessages, message];
                 });

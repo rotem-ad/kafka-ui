@@ -116,4 +116,15 @@ describe('FiltersMetrics', () => {
       expect(jestAbortMock).toHaveBeenCalledTimes(1);
     });
   });
+
+  it('lets the user stop a slow search in a non-live mode', async () => {
+    const abortFetchData = jest.fn();
+    renderComponent({
+      mode: PollingMode.FROM_OFFSET,
+      isFetching: true,
+      abortFetchData,
+    });
+    await userEvent.click(screen.getByText('Stop loading'));
+    expect(abortFetchData).toHaveBeenCalled();
+  });
 });

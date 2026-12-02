@@ -15,6 +15,7 @@ type MessagesFilterFieldsType = Pick<
   | 'stringFilter'
   | 'activeFilterId'
   | 'smartFilterId'
+  | 'limit'
 >;
 
 export const useActiveFilters = () => {
@@ -118,6 +119,7 @@ export function useMessagesFiltersFields(resourceName: string) {
       setTopicMessageFiltersFromLocalStorage(MessagesFilterKeys.stringFilter);
       setTopicMessageFiltersFromLocalStorage(MessagesFilterKeys.activeFilterId);
       setTopicMessageFiltersFromLocalStorage(MessagesFilterKeys.smartFilterId);
+      setTopicMessageFiltersFromLocalStorage(MessagesFilterKeys.limit);
     } else {
       removeMessagesFilterFields();
       setTopicMessageFiltersFromUrlParams(MessagesFilterKeys.mode);
@@ -128,6 +130,7 @@ export function useMessagesFiltersFields(resourceName: string) {
       setTopicMessageFiltersFromUrlParams(MessagesFilterKeys.valueSerde);
       setTopicMessageFiltersFromUrlParams(MessagesFilterKeys.activeFilterId);
       setTopicMessageFiltersFromUrlParams(MessagesFilterKeys.smartFilterId);
+      setTopicMessageFiltersFromUrlParams(MessagesFilterKeys.limit);
     }
   };
 
