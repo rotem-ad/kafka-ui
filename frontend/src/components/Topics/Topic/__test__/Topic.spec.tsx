@@ -35,7 +35,6 @@ jest.mock('lib/hooks/api/topics', () => ({
   useRecreateTopic: jest.fn(),
   useClearTopicMessages: jest.fn(),
   useTopicConnectors: jest.fn(),
-  useTopicConsumerGroupsCount: () => ({ data: 3 }),
 }));
 
 const clearTopicMessages = jest.fn();

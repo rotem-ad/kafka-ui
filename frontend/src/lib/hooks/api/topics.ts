@@ -101,20 +101,6 @@ export function useTopicConsumerGroups(props: GetTopicDetailsRequest) {
   });
 }
 
-export function useTopicConsumerGroupsCount(props: GetTopicDetailsRequest) {
-  return useQuery({
-    // own cache entry: its silent errors must not touch the Consumers tab query
-    queryKey: [...topicKeys.consumerGroups(props), 'count'],
-    queryFn: () => consumerGroupsApiClient.getTopicConsumerGroups(props),
-    select: (groups) => groups.length,
-    meta: { silent: true },
-    // heavy backend call (describes every group): no retries, no refetch on focus
-    retry: false,
-    refetchOnWindowFocus: false,
-    staleTime: 30_000,
-  });
-}
-
 export function useTopicConnectors(
   props: GetTopicConnectorsRequest,
   queryOptions?: Omit<

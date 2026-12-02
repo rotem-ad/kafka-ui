@@ -32,7 +32,6 @@ import {
   useDeleteTopic,
   useRecreateTopic,
   useTopicConnectors,
-  useTopicConsumerGroupsCount,
   useTopicDetails,
 } from 'lib/hooks/api/topics';
 import {
@@ -87,10 +86,6 @@ const Topic: React.FC = () => {
   const recreateTopic = useRecreateTopic({ clusterName, topicName });
   const { data, error, isSuccess, refetch, isLoading, isRefetching } =
     useTopicDetails({ clusterName, topicName }, { retry: false });
-  const { data: consumersCount } = useTopicConsumerGroupsCount({
-    clusterName,
-    topicName,
-  });
   const { data: connectors = [] } = useTopicConnectors({
     clusterName,
     topicName,
@@ -256,7 +251,6 @@ const Topic: React.FC = () => {
               className={({ isActive }) => (isActive ? 'is-active' : '')}
             >
               Consumers
-              {!!consumersCount && <TabCount>{consumersCount}</TabCount>}
             </NavLink>
             <NavLink
               to={clusterTopicSettingsRelativePath}
