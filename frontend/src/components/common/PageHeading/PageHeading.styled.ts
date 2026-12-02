@@ -1,5 +1,6 @@
 import styled from 'styled-components';
 import { NavLink } from 'react-router-dom';
+import { Button } from 'components/common/Button/Button';
 
 export const Breadcrumbs = styled.div`
   display: flex;
@@ -30,6 +31,14 @@ export const HeadingWithCopy = styled.span`
   display: inline-flex;
   align-items: center;
   gap: 4px;
+`;
+
+export const CopyButton = styled(Button)`
+  & svg {
+    width: 16px;
+    height: 16px;
+    fill: ${({ theme }) => theme.pageHeading.backLink.color.normal};
+  }
 `;
 
 export const Wrapper = styled.div`
