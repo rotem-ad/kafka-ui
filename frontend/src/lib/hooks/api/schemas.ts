@@ -139,6 +139,21 @@ export function useCreateSchema(clusterName: ClusterName) {
   });
 }
 
+// Asks the registry if a new version would be accepted under the subject's
+// current compatibility level. Nothing is saved.
+export function useCheckSchemaCompatibility(clusterName: ClusterName) {
+  return useMutation<boolean, void, NewSchemaSubject>({
+    mutationFn: async ({ subject, schema, schemaType }) => {
+      const { isCompatible } = await schemasApiClient.checkSchemaCompatibility({
+        clusterName,
+        subject,
+        newSchemaSubject: { subject, schema, schemaType },
+      });
+      return isCompatible;
+    },
+  });
+}
+
 export function useUpdateSchemaCompatibilityLayer({
   clusterName,
   subject,

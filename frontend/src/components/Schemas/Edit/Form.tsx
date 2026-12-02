@@ -22,9 +22,11 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { FormError } from 'components/common/Input/Input.styled';
 import { ErrorMessage } from '@hookform/error-message';
 import {
+  useCheckSchemaCompatibility,
   useCreateSchema,
   useUpdateSchemaCompatibilityLayer,
 } from 'lib/hooks/api/schemas';
+import { Tag } from 'components/common/Tag/Tag.styled';
 import ResourcePageHeading from 'components/common/ResourcePageHeading/ResourcePageHeading';
 
 import * as S from './Edit.styled';
@@ -39,6 +41,7 @@ const Form: React.FC<FormProps> = ({ schema }) => {
   const { mutateAsync: createSchema } = useCreateSchema(clusterName);
   const { mutateAsync: updateCompatibilityLayer } =
     useUpdateSchemaCompatibilityLayer({ clusterName, subject });
+  const checkCompatibility = useCheckSchemaCompatibility(clusterName);
 
   const formatedSchema = React.useMemo(() => {
     return schema?.schemaType === SchemaType.PROTOBUF
@@ -68,7 +71,22 @@ const Form: React.FC<FormProps> = ({ schema }) => {
     formState: { isDirty, isSubmitting, dirtyFields, errors },
     control,
     handleSubmit,
+    getValues,
+    watch,
   } = methods;
+
+  const newSchema = watch('newSchema');
+  const { reset: resetCheck } = checkCompatibility;
+  React.useEffect(() => resetCheck(), [newSchema, resetCheck]);
+
+  const onCheckCompatibility = () => {
+    if (!schema) return;
+    checkCompatibility.mutate({
+      subject: schema.subject,
+      schema: getValues('newSchema'),
+      schemaType: schema.schemaType,
+    });
+  };
   const onSubmit = async (props: NewSchemaSubjectRaw) => {
     if (!schema) return;
 
@@ -179,14 +197,36 @@ const Form: React.FC<FormProps> = ({ schema }) => {
               <FormError>
                 <ErrorMessage errors={errors} name="newSchema" />
               </FormError>
-              <Button
-                buttonType="primary"
-                buttonSize="M"
-                type="submit"
-                disabled={!isDirty || isSubmitting || !!errors.newSchema}
-              >
-                Submit
-              </Button>
+              <S.Actions>
+                <Button
+                  buttonType="primary"
+                  buttonSize="M"
+                  type="submit"
+                  disabled={!isDirty || isSubmitting || !!errors.newSchema}
+                >
+                  Submit
+                </Button>
+                <Button
+                  buttonType="secondary"
+                  buttonSize="M"
+                  type="button"
+                  onClick={onCheckCompatibility}
+                  inProgress={checkCompatibility.isPending}
+                  disabled={
+                    !dirtyFields.newSchema || isSubmitting || !!errors.newSchema
+                  }
+                >
+                  Check compatibility
+                </Button>
+                {checkCompatibility.isSuccess &&
+                  (checkCompatibility.data ? (
+                    <Tag color="green">Compatible</Tag>
+                  ) : (
+                    <Tag color="red">
+                      Not compatible: the registry would reject it
+                    </Tag>
+                  ))}
+              </S.Actions>
             </div>
           </S.EditorsWrapper>
         </form>
