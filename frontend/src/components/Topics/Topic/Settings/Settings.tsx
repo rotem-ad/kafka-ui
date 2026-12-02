@@ -43,8 +43,10 @@ const KeyCell: React.FC<CellContext<TopicConfig, unknown>> = ({
   row,
   renderValue,
 }) => {
-  const { defaultValue, value, doc } = row.original;
+  const { defaultValue, value } = row.original;
   const hasCustomValue = !!defaultValue && value !== defaultValue;
+  // Kafka docs carry HTML tags (<i>, <code>); show plain text.
+  const doc = row.original.doc?.replace(/<[^>]*>/g, '');
 
   return (
     <S.ValueWrapper>
