@@ -87,13 +87,6 @@ export const Title = styled.div`
   white-space: nowrap;
 `;
 
-export const ReadOnly = styled.span`
-  flex-shrink: 0;
-  color: ${({ theme }) => theme.menu.readOnly};
-  font-size: 12px;
-  font-weight: 500;
-`;
-
 export const StatusIconWrapper = styled.svg.attrs({
   viewBox: '0 0 6 6',
   xmlns: 'http://www.w3.org/2000/svg',

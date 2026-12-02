@@ -8,7 +8,6 @@ import * as S from './styled';
 export interface MenuTabProps {
   title: string;
   status: ServerStatus;
-  readOnly?: boolean;
   isOpen: boolean;
   toggleClusterMenu: () => void;
   onClusterNameClick: () => void;
@@ -21,7 +20,6 @@ const MenuTab: FC<MenuTabProps> = ({
   toggleClusterMenu,
   onClusterNameClick,
   status,
-  readOnly,
   isOpen,
   setColorKey,
   isActive = false,
@@ -46,7 +44,6 @@ const MenuTab: FC<MenuTabProps> = ({
         </S.StatusIconWrapper>
 
         <S.Title title={title}>{title}</S.Title>
-        {readOnly && <S.ReadOnly>read-only</S.ReadOnly>}
       </S.ContentWrapper>
 
       <S.ActionsWrapper>

@@ -30,7 +30,6 @@ const Nav: FC = () => {
             name={cluster.name}
             status={cluster.status}
             features={cluster.features}
-            readOnly={cluster.readOnly}
             opened={clusters.data.length === 1 || cluster.name === clusterName}
           />
         ))}
