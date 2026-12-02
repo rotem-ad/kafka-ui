@@ -38,4 +38,11 @@ const Navbar = styled.nav`
   }
 `;
 
+export const TabCount = styled.span`
+  margin-left: 6px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: ${({ theme }) => theme.primaryTab.count};
+`;
+
 export default Navbar;

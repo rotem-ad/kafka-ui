@@ -38,7 +38,8 @@ const ClusterConfigForm = React.lazy(() => import('widgets/ClusterConfigForm'));
 const ErrorPage = React.lazy(() => import('components/ErrorPage/ErrorPage'));
 
 const queryCache = new QueryCache({
-  onError: (error) => {
+  onError: (error, query) => {
+    if (query.meta?.silent) return;
     showServerError(error as unknown as Response);
   },
 });

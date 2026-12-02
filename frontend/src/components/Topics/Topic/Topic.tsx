@@ -24,7 +24,7 @@ import {
   ActionNavLink,
   ActionDropdownItem,
 } from 'components/common/ActionComponent';
-import Navbar from 'components/common/Navigation/Navbar.styled';
+import Navbar, { TabCount } from 'components/common/Navigation/Navbar.styled';
 import useAppParams from 'lib/hooks/useAppParams';
 import { Dropdown, DropdownItemHint } from 'components/common/Dropdown';
 import {
@@ -32,6 +32,7 @@ import {
   useDeleteTopic,
   useRecreateTopic,
   useTopicConnectors,
+  useTopicConsumerGroupsCount,
   useTopicDetails,
 } from 'lib/hooks/api/topics';
 import {
@@ -47,6 +48,7 @@ import { useProduceMessage } from 'lib/hooks/useProduceMessage';
 import ResourcePageHeading from 'components/common/ResourcePageHeading/ResourcePageHeading';
 import { TopicActionsProvider } from 'components/contexts/TopicActionsContext';
 import ErrorPage from 'components/ErrorPage/ErrorPage';
+import BytesFormatted from 'components/common/BytesFormatted/BytesFormatted';
 
 import Messages from './Messages/Messages';
 import Overview from './Overview/Overview';
@@ -85,6 +87,10 @@ const Topic: React.FC = () => {
   const recreateTopic = useRecreateTopic({ clusterName, topicName });
   const { data, error, isSuccess, refetch, isLoading, isRefetching } =
     useTopicDetails({ clusterName, topicName }, { retry: false });
+  const { data: consumersCount } = useTopicConsumerGroupsCount({
+    clusterName,
+    topicName,
+  });
   const { data: connectors = [] } = useTopicConnectors({
     clusterName,
     topicName,
@@ -112,6 +118,15 @@ const Topic: React.FC = () => {
         backText="Topics"
         backTo={clusterTopicsPath(clusterName)}
         documentTitle={getTopicPageTitle(pathname, clusterName, topicName)}
+        meta={
+          data && [
+            `${data.partitionCount} partition${data.partitionCount === 1 ? '' : 's'}`,
+            `RF ${data.replicationFactor}`,
+            data.segmentSize !== undefined && (
+              <BytesFormatted value={data.segmentSize} />
+            ),
+          ]
+        }
       >
         <ActionButton
           buttonSize="M"
@@ -241,6 +256,7 @@ const Topic: React.FC = () => {
               className={({ isActive }) => (isActive ? 'is-active' : '')}
             >
               Consumers
+              {!!consumersCount && <TabCount>{consumersCount}</TabCount>}
             </NavLink>
             <NavLink
               to={clusterTopicSettingsRelativePath}
@@ -280,6 +296,7 @@ const Topic: React.FC = () => {
                 }}
               >
                 Connectors
+                <TabCount>{connectors.length}</TabCount>
               </ActionNavLink>
             )}
           </Navbar>

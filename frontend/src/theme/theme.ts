@@ -417,6 +417,7 @@ const buildTheme = (p: Palette) => ({
     dividerColor: p.faint,
     title: { color: p.muted },
     backLink: { color: { normal: p.muted, hover: p.text } },
+    current: p.text,
   },
   panelColor: { borderTop: 'none' },
   dropdown: {
@@ -525,8 +526,8 @@ const buildTheme = (p: Palette) => ({
   },
   menu: {
     header: { backgroundColor: p.bg },
-    primary: {
     readOnly: p.faint,
+    primary: {
       backgroundColor: {
         normal: 'transparent',
         hover: 'transparent',
@@ -632,6 +633,7 @@ const buildTheme = (p: Palette) => ({
       disabled: p.disabled,
     },
     borderColor: { active: p.text, nav: p.line },
+    count: p.faint,
   },
   secondaryTab: {
     backgroundColor: { normal: p.bg, hover: p.press, active: p.chip },

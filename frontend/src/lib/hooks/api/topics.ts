@@ -101,6 +101,15 @@ export function useTopicConsumerGroups(props: GetTopicDetailsRequest) {
   });
 }
 
+export function useTopicConsumerGroupsCount(props: GetTopicDetailsRequest) {
+  return useQuery({
+    queryKey: topicKeys.consumerGroups(props),
+    queryFn: () => consumerGroupsApiClient.getTopicConsumerGroups(props),
+    select: (groups) => groups.length,
+    meta: { silent: true },
+  });
+}
+
 export function useTopicConnectors(
   props: GetTopicConnectorsRequest,
   queryOptions?: Omit<

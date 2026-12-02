@@ -7,6 +7,7 @@ import {
 } from 'generated-sources';
 import ClipboardIcon from 'components/common/Icons/ClipboardIcon';
 import { Button } from 'components/common/Button/Button';
+import { TabCount } from 'components/common/Navigation/Navbar.styled';
 import { formatTimestamp } from 'lib/dateTimeHelpers';
 import { useTimezone } from 'lib/hooks/useTimezones';
 import useDataSaver from 'lib/hooks/useDataSaver';
@@ -46,6 +47,7 @@ const MessageContent: React.FC<MessageContentProps> = ({
   const { currentTimezone } = useTimezone();
 
   const [activeTab, setActiveTab] = React.useState<Tab>('content');
+  const headerCount = Object.keys(headers ?? {}).length;
   const activeTabContent = () => {
     switch (activeTab) {
       case 'content':
@@ -109,6 +111,7 @@ const MessageContent: React.FC<MessageContentProps> = ({
                 onClick={handleHeadersTabClick}
               >
                 Headers
+                {headerCount > 0 && <TabCount>{headerCount}</TabCount>}
               </S.Tab>
               <Button
                 type="button"

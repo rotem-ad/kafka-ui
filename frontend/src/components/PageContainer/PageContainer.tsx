@@ -4,6 +4,7 @@ import React, {
   Suspense,
   useEffect,
   useMemo,
+  useState,
 } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import NavBar from 'components/NavBar/NavBar';
@@ -17,9 +18,11 @@ import { ResourceType } from 'generated-sources';
 import { useGetUserInfo } from 'lib/hooks/api/roles';
 import { useScreenSize } from 'lib/hooks/useScreenSize';
 import PageLoader from 'components/common/PageLoader/PageLoader';
+import { CrumbSlotContext } from 'components/contexts/CrumbSlotContext';
 
 const PageContainer: FC<PropsWithChildren> = ({ children }) => {
   const { isLarge } = useScreenSize();
+  const [crumbSlot, setCrumbSlot] = useState<HTMLDivElement | null>(null);
   const {
     value: isSidebarVisible,
     toggle,
@@ -51,7 +54,7 @@ const PageContainer: FC<PropsWithChildren> = ({ children }) => {
 
   return (
     <>
-      <NavBar onBurgerClick={toggle} />
+      <NavBar onBurgerClick={toggle} crumbRef={setCrumbSlot} />
       <S.Container $isSidebarVisible={isSidebarVisible}>
         <S.Sidebar aria-label="Sidebar" $visible={isSidebarVisible}>
           <Nav />
@@ -64,7 +67,9 @@ const PageContainer: FC<PropsWithChildren> = ({ children }) => {
           aria-hidden="true"
           aria-label="Overlay"
         />
-        <Suspense fallback={<PageLoader fullSize />}>{children}</Suspense>
+        <CrumbSlotContext.Provider value={crumbSlot}>
+          <Suspense fallback={<PageLoader fullSize />}>{children}</Suspense>
+        </CrumbSlotContext.Provider>
       </S.Container>
     </>
   );
