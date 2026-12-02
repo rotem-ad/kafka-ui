@@ -3,6 +3,7 @@ import { createColumnHelper } from '@tanstack/react-table';
 import { NA } from 'components/Brokers/BrokersList/lib';
 import * as Cell from 'components/ConsumerGroups/Details/TopicsTable/cells/cells';
 import { LagTrend } from 'lib/consumerGroups';
+import { textMatcher } from 'lib/textMatcher';
 
 import { ConsumerGroupTopicsTableRow } from './types';
 
@@ -34,8 +35,9 @@ export const getConsumerGroupTopicsTableData = ({
   if (partitions.length === 0) return [];
 
   const grouped = getConsumerLagByTopic(partitions);
+  const match = textMatcher(searchQuery);
   return Object.entries(grouped)
-    .filter(([topic]) => topic.includes(searchQuery))
+    .filter(([topic]) => match(topic))
     .map(([topic, partitionLags]) => ({
       topicName: topic,
       consumerLag: lags?.[topic] ?? calculateConsumerLag(partitionLags),

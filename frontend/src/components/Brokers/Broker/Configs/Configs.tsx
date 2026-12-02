@@ -45,7 +45,7 @@ const Configs: FC = () => {
       <S.SearchWrapper>
         <Search
           onChange={setSearchQuery}
-          placeholder="Search by Key or Value"
+          placeholder="Search by Key or Value (regex)"
           value={searchQuery}
         />
       </S.SearchWrapper>
