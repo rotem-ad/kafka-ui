@@ -99,6 +99,23 @@ describe('Schema hooks', () => {
       });
     });
 
+    describe('useCheckSchemaCompatibility', () => {
+      it('returns isCompatible from the registry', async () => {
+        const mock = fetchMock.postOnce(`${schemasWithSubjectAPIUrl}/check`, {
+          isCompatible: false,
+        });
+        const { result } = renderHook(
+          () => hooks.useCheckSchemaCompatibility(clusterName),
+          { wrapper: TestQueryClientProvider }
+        );
+        await act(async () => {
+          await result.current.mutateAsync({ ...jsonSchema, subject });
+        });
+        await waitFor(() => expect(result.current.data).toBe(false));
+        expect(mock.calls()).toHaveLength(1);
+      });
+    });
+
     describe('useUpdateSchemaCompatibilityLayer', () => {
       it('returns the correct data', async () => {
         const mock = fetchMock.putOnce(schemaCompatibilityWithSubjectUrl, 200);
