@@ -109,6 +109,7 @@ const Topic: React.FC = () => {
     <>
       <ResourcePageHeading
         text={topicName}
+        copyable
         backText="Topics"
         backTo={clusterTopicsPath(clusterName)}
         documentTitle={getTopicPageTitle(pathname, clusterName, topicName)}

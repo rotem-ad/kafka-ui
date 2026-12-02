@@ -95,6 +95,7 @@ const Details: React.FC = () => {
             <div>
               <ResourcePageHeading
                 text={consumerGroupID}
+                copyable
                 backTo={clusterConsumerGroupsPath(clusterName)}
                 backText="Consumers"
               >
