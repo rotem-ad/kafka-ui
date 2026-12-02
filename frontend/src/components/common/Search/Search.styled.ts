@@ -11,12 +11,16 @@ export const Actions = styled.div`
 
   svg:first-child {
     position: initial;
+    transform: none;
+    display: block;
     height: 16px;
     width: 16px;
     fill: ${({ theme }) => theme.input.icon.color};
   }
   svg:last-child {
     position: initial;
+    transform: none;
+    display: block;
     height: 16px;
     width: 16px;
   }
