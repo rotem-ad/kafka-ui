@@ -80,35 +80,3 @@ export const MetaChip = styled.span`
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 `;
-
-export const TopBarCrumbs = styled.nav`
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 0;
-  font-size: 13px;
-  color: ${({ theme }) => theme.pageHeading.title.color};
-  white-space: nowrap;
-
-  & > * + *::before {
-    content: '/';
-    margin-right: 6px;
-    color: ${({ theme }) => theme.pageHeading.dividerColor};
-  }
-`;
-
-export const CrumbLink = styled(NavLink)`
-  color: inherit;
-
-  &:hover {
-    color: ${({ theme }) => theme.pageHeading.backLink.color.hover};
-  }
-`;
-
-export const CrumbCurrent = styled.span`
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  color: ${({ theme }) => theme.pageHeading.current};
-  font-weight: 500;
-`;

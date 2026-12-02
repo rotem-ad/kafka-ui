@@ -417,7 +417,6 @@ const buildTheme = (p: Palette) => ({
     dividerColor: p.faint,
     title: { color: p.muted },
     backLink: { color: { normal: p.muted, hover: p.text } },
-    current: p.text,
   },
   panelColor: { borderTop: 'none' },
   dropdown: {

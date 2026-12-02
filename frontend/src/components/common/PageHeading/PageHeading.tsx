@@ -1,8 +1,6 @@
-import React, { PropsWithChildren, ReactNode, useContext } from 'react';
-import { createPortal } from 'react-dom';
+import React, { PropsWithChildren, ReactNode } from 'react';
 import Heading from 'components/common/heading/Heading.styled';
 import { buildPageTitle } from 'lib/pageTitles';
-import { CrumbSlotContext } from 'components/contexts/CrumbSlotContext';
 
 import * as S from './PageHeading.styled';
 
@@ -24,7 +22,6 @@ const PageHeading: React.FC<PropsWithChildren<PageHeadingProps>> = ({
   documentTitle,
   meta,
 }) => {
-  const crumbSlot = useContext(CrumbSlotContext);
   const isBackButtonVisible = backTo && backText;
   React.useEffect(() => {
     document.title = documentTitle || buildPageTitle(text, title);
@@ -32,21 +29,10 @@ const PageHeading: React.FC<PropsWithChildren<PageHeadingProps>> = ({
 
   return (
     <S.Wrapper>
-      {crumbSlot &&
-        createPortal(
-          <S.TopBarCrumbs aria-label="Breadcrumb">
-            {title && <span>{title}</span>}
-            {isBackButtonVisible && (
-              <S.CrumbLink to={backTo}>{backText}</S.CrumbLink>
-            )}
-            <S.CrumbCurrent aria-current="page">{text}</S.CrumbCurrent>
-          </S.TopBarCrumbs>,
-          crumbSlot
-        )}
-      {!crumbSlot && title ? <S.Title>{title}</S.Title> : null}
+      {title ? <S.Title>{title}</S.Title> : null}
       <S.Content>
         <S.Breadcrumbs>
-          {!crumbSlot && isBackButtonVisible && (
+          {isBackButtonVisible && (
             <S.BackLink to={backTo}>{backText}</S.BackLink>
           )}
           <S.HeadingRow>

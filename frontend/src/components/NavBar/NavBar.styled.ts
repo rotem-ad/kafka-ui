@@ -71,14 +71,6 @@ export const SocialLink = styled.a(
   `
 );
 
-export const Crumbs = styled.div`
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  margin: 0 16px;
-  overflow: hidden;
-`;
-
 export const NavbarSocial = styled.div`
   display: flex;
   align-items: center;

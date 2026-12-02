@@ -18,7 +18,6 @@ import * as S from './NavBar.styled';
 
 interface Props {
   onBurgerClick: () => void;
-  crumbRef?: (el: HTMLDivElement | null) => void;
 }
 
 export type ThemeDropDownValue = 'auto_theme' | 'light_theme' | 'dark_theme';
@@ -53,7 +52,7 @@ const options = [
   },
 ];
 
-const NavBar: React.FC<Props> = ({ onBurgerClick, crumbRef }) => {
+const NavBar: React.FC<Props> = ({ onBurgerClick }) => {
   const { themeMode, setThemeMode } = useContext(ThemeModeContext);
 
   return (
@@ -74,7 +73,6 @@ const NavBar: React.FC<Props> = ({ onBurgerClick, crumbRef }) => {
           </S.NavbarItem>
         </S.NavbarBrand>
       </S.NavbarBrand>
-      <S.Crumbs ref={crumbRef} />
       <S.NavbarSocial>
         <UserTimezone />
 
