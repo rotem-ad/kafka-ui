@@ -3,6 +3,7 @@ import { type BrokerConfig, ConfigSource } from 'generated-sources';
 import { createColumnHelper } from '@tanstack/react-table';
 import * as BrokerConfigTableComponents from 'components/Brokers/Broker/Configs/TableComponents/index';
 import BytesFormatted from 'components/common/BytesFormatted/BytesFormatted';
+import { textMatcher } from 'lib/textMatcher';
 
 import type {
   BrokerConfigsTableRow,
@@ -11,17 +12,10 @@ import type {
 } from './types';
 import { CONFIG_SOURCE_NAME_MAP, CONFIG_SOURCE_PRIORITY } from './constants';
 
-const getConfigFieldMatch = (field: string, query: string) =>
-  field.toLocaleLowerCase().includes(query.toLocaleLowerCase());
-
-const filterConfigsBySearchQuery =
-  (searchQuery: string) => (config: BrokerConfig) => {
-    const nameMatch = getConfigFieldMatch(config.name, searchQuery);
-    const valueMatch =
-      config.value && getConfigFieldMatch(config.value, searchQuery);
-
-    return nameMatch ? true : valueMatch;
-  };
+const filterConfigsBySearchQuery = (searchQuery: string) => {
+  const match = textMatcher(searchQuery);
+  return (config: BrokerConfig) => match(config.name) || match(config.value);
+};
 
 const getConfigSourcePriority = (source: ConfigSource): number =>
   CONFIG_SOURCE_PRIORITY[source];

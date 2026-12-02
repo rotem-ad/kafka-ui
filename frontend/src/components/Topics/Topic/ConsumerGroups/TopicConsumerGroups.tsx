@@ -8,6 +8,7 @@ import Table, { LinkCell, TagCell } from 'components/common/NewTable';
 import Search from 'components/common/Search/Search';
 import { RefreshRateSelect } from 'components/common/RefreshRateSelect/RefreshRateSelect';
 import { useLocalStorage } from 'lib/hooks/useLocalStorage';
+import { textMatcher } from 'lib/textMatcher';
 import {
   computeLagTrends,
   LagTrend,
@@ -26,13 +27,10 @@ const TopicConsumerGroups: React.FC = () => {
     topicName,
   });
 
-  const consumerGroups = React.useMemo(
-    () =>
-      data.filter(
-        (item) => item.groupId.toLocaleLowerCase().indexOf(keyword) > -1
-      ),
-    [data, keyword]
-  );
+  const consumerGroups = React.useMemo(() => {
+    const match = textMatcher(keyword);
+    return data.filter((item) => match(item.groupId));
+  }, [data, keyword]);
 
   const [pollingIntervalSec] = useLocalStorage('topics-refresh-rate', 0);
   const prevLagRef = useRef<Record<string, number | undefined>>({});
@@ -121,7 +119,7 @@ const TopicConsumerGroups: React.FC = () => {
       <S.SearchWrapper>
         <Search
           onChange={setKeyword}
-          placeholder="Search by Consumer Name"
+          placeholder="Search by Consumer Name (regex)"
           value={keyword}
         />
 
