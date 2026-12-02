@@ -66,6 +66,7 @@ const Details: React.FC = () => {
     <>
       <ResourcePageHeading
         text={schema.data?.subject || subject}
+        copyable
         backText="Schema Registry"
         backTo={clusterSchemasPath(clusterName)}
       >

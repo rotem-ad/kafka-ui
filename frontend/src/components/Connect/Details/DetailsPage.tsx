@@ -43,6 +43,7 @@ const DetailsPage: React.FC = () => {
     <div>
       <ResourcePageHeading
         text={connectorName}
+        copyable
         backTo={clusterConnectorsPath(clusterName)}
         backText="Connectors"
         documentTitle={getConnectDetailsPageTitle(

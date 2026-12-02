@@ -26,6 +26,12 @@ export const BackLink = styled(NavLink)`
   }
 `;
 
+export const HeadingWithCopy = styled.span`
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+`;
+
 export const Wrapper = styled.div`
   padding: 20px ${({ theme }) => theme.layout.gutter} 16px;
 `;
