@@ -2,7 +2,6 @@ import React, { PropsWithChildren } from 'react';
 import Heading from 'components/common/heading/Heading.styled';
 import { buildPageTitle } from 'lib/pageTitles';
 import useDataSaver from 'lib/hooks/useDataSaver';
-import { Button } from 'components/common/Button/Button';
 import ClipboardIcon from 'components/common/Icons/ClipboardIcon';
 
 import * as S from './PageHeading.styled';
@@ -43,7 +42,7 @@ const PageHeading: React.FC<PropsWithChildren<PageHeadingProps>> = ({
           <S.HeadingWithCopy>
             <Heading>{text}</Heading>
             {copyable && (
-              <Button
+              <S.CopyButton
                 buttonType="text"
                 buttonSize="S"
                 onClick={copyToClipboard}
@@ -51,7 +50,7 @@ const PageHeading: React.FC<PropsWithChildren<PageHeadingProps>> = ({
                 title="Copy name"
               >
                 <ClipboardIcon />
-              </Button>
+              </S.CopyButton>
             )}
           </S.HeadingWithCopy>
         </S.Breadcrumbs>
