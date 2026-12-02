@@ -4,8 +4,13 @@ import { RouteParamsClusterTopic } from 'lib/paths';
 import useAppParams from 'lib/hooks/useAppParams';
 import { useTopicConfig } from 'lib/hooks/api/topics';
 import { CellContext, ColumnDef } from '@tanstack/react-table';
-import { TopicConfig } from 'generated-sources';
+import { ConfigSource, TopicConfig } from 'generated-sources';
 import { getConfigUnit } from 'components/Brokers/Broker/Configs/lib/utils';
+import { CONFIG_SOURCE_NAME_MAP } from 'components/Brokers/Broker/Configs/lib/constants';
+import ConfigSourceHeader from 'components/Brokers/Broker/Configs/TableComponents/ConfigSourceHeader/ConfigSourceHeader';
+import Search from 'components/common/Search/Search';
+import Switch from 'components/common/Switch/Switch';
+import { textMatcher } from 'lib/textMatcher';
 import { formatDuration } from 'components/common/DurationFormatted/utils';
 import { formatBytes } from 'components/common/BytesFormatted/utils';
 
@@ -38,13 +43,28 @@ const KeyCell: React.FC<CellContext<TopicConfig, unknown>> = ({
   row,
   renderValue,
 }) => {
-  const { defaultValue, value } = row.original;
+  const { defaultValue, value, doc } = row.original;
   const hasCustomValue = !!defaultValue && value !== defaultValue;
 
   return (
-    <S.Value $hasCustomValue={hasCustomValue}>{renderValue<string>()}</S.Value>
+    <S.ValueWrapper>
+      <S.Value $hasCustomValue={hasCustomValue}>
+        {renderValue<string>()}
+      </S.Value>
+      {doc && <S.Doc title={doc}>{doc}</S.Doc>}
+    </S.ValueWrapper>
   );
 };
+
+const SourceCell: React.FC<CellContext<TopicConfig, unknown>> = ({ row }) => {
+  const { source } = row.original;
+  return (
+    <S.DefaultValue>{source && CONFIG_SOURCE_NAME_MAP[source]}</S.DefaultValue>
+  );
+};
+
+const isChanged = ({ source }: TopicConfig) =>
+  !!source && source !== ConfigSource.DEFAULT_CONFIG;
 
 const ValueCell: React.FC<CellContext<TopicConfig, unknown>> = ({ row }) => {
   const { name, value, defaultValue, isSensitive } = row.original;
@@ -97,6 +117,21 @@ const DefaultValueCell: React.FC<CellContext<TopicConfig, unknown>> = ({
 const Settings: React.FC = () => {
   const props = useAppParams<RouteParamsClusterTopic>();
   const { data = [] } = useTopicConfig(props);
+  const [search, setSearch] = React.useState('');
+  const [changedOnly, setChangedOnly] = React.useState(false);
+
+  const changedCount = React.useMemo(
+    () => data.filter(isChanged).length,
+    [data]
+  );
+  const rows = React.useMemo(() => {
+    const match = textMatcher(search);
+    return data.filter(
+      (config) =>
+        (!changedOnly || isChanged(config)) &&
+        (match(config.name) || (!config.isSensitive && match(config.value)))
+    );
+  }, [data, search, changedOnly]);
 
   const columns = React.useMemo<ColumnDef<TopicConfig>[]>(
     () => [
@@ -115,11 +150,35 @@ const Settings: React.FC = () => {
         accessorKey: 'defaultValue',
         cell: DefaultValueCell,
       },
+      {
+        header: ConfigSourceHeader,
+        accessorKey: 'source',
+        cell: SourceCell,
+      },
     ],
     []
   );
 
-  return <Table columns={columns} data={data} />;
+  return (
+    <>
+      <S.Controls>
+        <Search
+          placeholder="Search by Key or Value (regex)"
+          value={search}
+          onChange={setSearch}
+        />
+        <label>
+          <Switch
+            name="ChangedOnly"
+            checked={changedOnly}
+            onChange={() => setChangedOnly((v) => !v)}
+          />
+          Changed only ({changedCount})
+        </label>
+      </S.Controls>
+      <Table columns={columns} data={rows} emptyMessage="No settings match" />
+    </>
+  );
 };
 
 export default Settings;
