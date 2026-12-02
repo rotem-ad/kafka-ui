@@ -32,6 +32,7 @@ interface ClusterMenuProps {
   name: Cluster['name'];
   status: Cluster['status'];
   features: Cluster['features'];
+  readOnly?: Cluster['readOnly'];
   opened?: boolean;
 }
 
@@ -39,6 +40,7 @@ const ClusterMenu: FC<ClusterMenuProps> = ({
   name,
   status,
   features,
+  readOnly,
   opened = false,
 }) => {
   const hasFeatureConfigured = (key: ClusterFeaturesEnum) =>
@@ -76,6 +78,7 @@ const ClusterMenu: FC<ClusterMenuProps> = ({
       <MenuTab
         title={name}
         status={status}
+        readOnly={readOnly}
         isOpen={isOpen}
         toggleClusterMenu={handleToggleMenu}
         onClusterNameClick={handleClusterNameClick}

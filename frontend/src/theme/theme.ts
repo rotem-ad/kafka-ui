@@ -526,6 +526,7 @@ const buildTheme = (p: Palette) => ({
   menu: {
     header: { backgroundColor: p.bg },
     primary: {
+    readOnly: p.faint,
       backgroundColor: {
         normal: 'transparent',
         hover: 'transparent',
